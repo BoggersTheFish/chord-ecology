@@ -1,0 +1,38 @@
+[
+  {
+    "tag": "PULL DIRECTION",
+    "maxFinalSameVoiceSemitoneGap": 4.523163827882869,
+    "shaA": "9b3f591499adfd816c3741d258ae5eda35b09b380a008bacd5543b388cbbb4d5",
+    "shaB": "b02304d6928974b7216b0b0d1d810a2657b7ca0222b226148b0cfc1df4579f01"
+  },
+  {
+    "tag": "MATCHED A/B",
+    "maxFinalSameVoiceSemitoneGap": 3.0020826213355885,
+    "shaA": "251e6637473a8bb6b7ec5127f16e1c247bcd9519ff4451f94eecc308af1b9cab",
+    "shaB": "0d88bfccf9eaed310ec086262057f32c319846f6e3b2db0493e8dac126722677"
+  },
+  {
+    "tag": "PULL × HARMONIC",
+    "maxFinalSameVoiceSemitoneGap": 1.1957673917045997,
+    "shaA": "47a120edfe803d04037b34d674a09a8457eedebae49bf5705e6fc982a37b489d",
+    "shaB": "4be4799a0cbb5a2f70cb6727d2d839230f7e89c9fc7d50614602becce53d78d7"
+  },
+  {
+    "tag": "DRIFT × COUPLING",
+    "maxFinalSameVoiceSemitoneGap": 2.893363021609885,
+    "shaA": "69677079346af65ade35e56634d510802fb8f1e42a4cb6d5397ffc69e849de97",
+    "shaB": "9aa43c398b062fe219b0df4b0718cc30638f046fe2efe93b640d15e1421071ef"
+  },
+  {
+    "tag": "FRUSTRATE × NUDGE",
+    "maxFinalSameVoiceSemitoneGap": 0.2500585083360039,
+    "shaA": "251e6637473a8bb6b7ec5127f16e1c247bcd9519ff4451f94eecc308af1b9cab",
+    "shaB": "d6ecd97a25bef312b10134eebe0c3d0bff44ed1f450b752dc4c0606395013e1f"
+  },
+  {
+    "tag": "SPLAY × NEGATIVE CONTROL",
+    "maxFinalSameVoiceSemitoneGap": 0,
+    "shaA": "443ed49a1aefadb4d88de21f6a529cc857a40da2ec6b259ce8751c3a57c83bce",
+    "shaB": "443ed49a1aefadb4d88de21f6a529cc857a40da2ec6b259ce8751c3a57c83bce"
+  }
+]

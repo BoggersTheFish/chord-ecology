@@ -1,0 +1,7 @@
+dist/
+qa/screenshots/
+qa/downloads/
+*.tmp
+
+demo/*.wav
+demo/*.mp4
