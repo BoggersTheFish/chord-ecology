@@ -1,44 +1,31 @@
 # Chord Ecology
+**Code Olympics Winter Championship 2026 · Freestyle · Championship Edition**
 
-**Code Olympics Winter Championship 2026 | Freestyle**
+**Same notes. Same links. Different chord.** Chord Ecology is an offline instrument for hearing what changes when the same link strengths and interval preferences are reassigned to different voice pairs.
 
-An offline instrument for hearing what changes when you reassign the links in a chord. Both runs start from the same pitches and drift rates. Only the assignment of link strengths and interval preferences changes. No sampled or prerecorded melody.
+[Watch the 34-second flagship reel](demo/championship/Chord_Ecology_Championship.mp4) · [Explore the six-panel visual atlas](demo/championship/Visual_Atlas.png) · [Replay the evidence](demo/championship/README.md) · [Original six-comparison reel](demo/combinations/Chord_Ecology_Combination_Reel.mp4)
 
-## Try it
+## Play it in under a minute
 
-**[Watch the 48-second combination reel](demo/combinations/Chord_Ecology_Combination_Reel.mp4)** · [Visual atlas](demo/combinations/Chord_Ecology_Combination_Atlas.png) · [Chapter list and replay](demo/combinations/README.md). For one clean test, [watch the 19-second matched A/B demonstration](demo/matched/Chord_Ecology_Matched_AB.mp4).
+Download [the standalone HTML](dist/Chord_Ecology_Championship.html) and open it locally, or open `championship.html` from the checkout. No install, account or internet required. Choose **Hear why wiring matters** to hear the frozen 23-second A/B from the same start. Then try **Start audio & motion** to play the live instrument. Keep the volume low the first time.
 
-Open `index.html` in a modern browser, or serve the folder with `python3 -m http.server 8000` and open http://localhost:8000. Tap the sound control to enable audio; browsers intentionally block autoplay. No package installation, login, or internet service is required.
+- **PLAY:** explore the voice geometry and hear A or B, with both systems at the same model progression. Render a groove excerpt for a separate, phase-crossing instrument.
+- **LABORATORY:** adjust the links, reset the matched experiment, nudge the system, inspect measured intervals and replay a saved session.
+- **DISCOVERY:** play recurring clusters, competing interval preferences, open drift and perturbation examples found in a seeded search.
 
-Start on **Frustrate**, already selected. Enable sound at low volume; start motion, wait about four seconds, pause, then switch A/B to compare at the same progression. Both runs keep the same voice pairs and the same inventory of (strength, preference) pairs. B reassigns that inventory to the links. Try **Splay** as a negative control: its identical link settings make A and B match.
+## What changed, and what didn't?
 
-For the default seed 2718 at model progression 4, intervals from voice 0 are **0, 2.50, 6.51, 9.35** semitones in A and **0, 3.21, 5.93, 1.40** in B (directed modulo the octave, in voice order). The largest same-voice separation is **3.00 semitones**. Both configurations began with identical phase vectors. These are one reproducible demonstration, not a claim about musical taste or every seed.
+Six voices can organize into two groups of three that slip past each other. In one matched 24-unit experiment, only the assignment of the existing link settings changes: relative-phase percussion events go from **30 to 13**, with the same two low pulses. Timbres, trigger rules and playback rate are human-readable design decisions. Event timings come from the trajectories. An equal-link Splay shuffle yields exactly identical PCM, not just similar-sounding results. [Audio method and replay](HARMONY.md) · [PC stress audit and 96 reshuffles](research/pc-audit/README.md)
 
-## Why the pitch geometry matters
+In a separate fixed-window measurement, the six-voice configuration returned to nearly the same **relative** angles after roughly 15.4 model units, with close returns at four late checkpoints. The reassigned control did not have a comparably close sampled return. This is a scoped numerical observation, not a proof of periodicity or a claim about all graphs. [480-configuration search and numerical controls](research/phase-gallery/GENESIS.md)
 
-A phase at θ is a pitch class 12θ/(2π) modulo 12. The distance around this circle directly represents the directed musical interval in semitones modulo the octave. Rotation of every voice together is transposition, not a change in the interval pattern. This is why the graphic and audio share a real mathematical relationship.
+## Source and checks
 
-The browser sound uses octave-periodic weighted partials. It preserves pitch-class continuity rather than forcing a sudden octave jump when a phase wraps. Relative pitches, motion, and their graph ties are the experiment; timbre design is a separate engineering choice.
+- `engine.js`: original bounded RK4 phase dynamics. [Model and proof scopes](ENGINE.md)
+- `championship-engine.js`: validated edge edits and diagnostic phase readouts. [Adapter contract](CHAMPIONSHIP_ENGINE.md)
+- `harmony.js`: phase frames to event times and deterministic PCM. [What is and isn't composed](HARMONY.md)
+- `championship.html`, `championship.js`, `championship-presets.js`: offline interactive interface and replay cards.
+- `node --test engine.test.js render.test.js championship-engine.test.js harmony.test.cjs build-championship.test.js`
+- `node build-championship.js` reproduces the single-file HTML. `node build.js` builds the original-mode app.
 
-## Source tour
-
-- `engine.js`: standalone mathematical state evolution, seeded initialization, validation, and metrics.
-- `index.html`, `style.css`, `app.js`: interface, plot, sound controls and export.
-- `render.js`: independent offline audio renderer using the same dynamical engine.
-- Test scripts: run `node --test engine.test.js render.test.js`. For a single-file app run `node build.js`, then open `dist/Chord_Ecology.html`.
-- `DESIGN.md` and `ENGINE.md`: tradeoffs and mathematical design.
-- `AI_USAGE.md`: implementation disclosure and human review requirement.
-- `VERIFICATION.md`: engine, offline output and real Chromium acceptance results; Safari is not yet verified.
-- `WALKTHROUGH.md`: a short guide to the code and its limitations.
-
-## Reproducible listening example
-
-[Watch the secondary 26-second preset sampler](demo/Chord_Ecology_preview.mp4), or open [the standalone build](dist/Chord_Ecology.html) locally. To hear the effect of changing links on their own, select **Frustrate**, enable sound and start motion, then switch from A to B.
-
-Run `node render.js demo demo/example.wav` from the project folder (choose a new output name). The 26-second demo uses seed 1729: 0–8 seconds lock, 9–17 seconds splay, 18–26 seconds drift. The phase-lock order at progression 8 was 1.000 for the lock preset and below 0.000001 for the splay preset. A high order is clustering, not musical quality.
-
-## AI use and contest status
-
-ChatGPT helped design the experiment, write the engine and interface, implement synthesis, and develop and run tests. There is no runtime AI dependency. See [AI_USAGE.md](AI_USAGE.md) for details.
-
-The [official contest rules](https://codeolympics.com/winter-2026/) allow AI tools but require a registered human entrant who can explain all code. The project implementation was created within the contest build window. See the commit history for its timeline.
+[AI-use disclosure](AI_USAGE.md) · [Human review guide](CHAMPIONSHIP_REVIEW.md) · [Original entry walkthrough](WALKTHROUGH.md) · [Original verification report](VERIFICATION.md) · [Championship verification](CHAMPIONSHIP_VERIFICATION.md)

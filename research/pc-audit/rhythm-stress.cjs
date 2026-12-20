@@ -1,0 +1,15 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert/strict');
+const root=path.resolve(__dirname,'../..'),E=require(root+'/engine.js'),H=require(root+'/harmony.js');
+const ctx={}; ctx.window=ctx;vm.runInNewContext(fs.readFileSync(root+'/championship-presets.js','utf8'),ctx);
+const hit=Object.values(ctx.window).filter(v=>v!==ctx).flatMap(v=>Array.isArray(v)?v:Object.values(v??{})).find(x=>x?.id==='six-voice-slip' || x?.config?.seed===3189642073);
+assert.ok(hit,'Missing six voice fixture: '+Object.keys(ctx.window));
+const config=JSON.parse(JSON.stringify(hit.config)); E.validateConfig(config);
+const shift=(config.seed^0x9e3779b9)>>>0, B=E.shuffleConfig(config,shift);
+const counts=c=>{let s=E.createState(c);const frames=[s];for(let i=0;i<2880;i++)frames.push(s=E.step(s,c,1/120));return H.score(frames).filter(e=>e.kind==='tick').length;};
+const run=(k,amp)=>{let word=(0x41231200+k)>>>0;const rand=()=>{word=(Math.imul(1664525,word)+1013904223)>>>0;return word/2**32;};
+const theta=config.theta.map(v=>E.wrap(v+(rand()*2-1)*amp*E.TAU/12));return [counts({...config,theta}),counts({...B,theta})];};
+const baseline=[counts(config),counts(B)];assert.deepEqual(baseline,[30,13]);
+const case0=E.makeConfig('splay',2718),case1=E.shuffleConfig(case0,(2718^0x9e3779b9)>>>0);
+const controls={splay:[counts(case0),counts(case1)],uncoupled:[counts({...config,coupling:0}),counts({...B,coupling:0})]};for(const r of Object.values(controls))assert.equal(r[0],r[1]);
+const out={baseline,controls,modelUnits:24,notes:'Fixed, common deterministic phase perturbations. Counts are numerical event readouts, not listening preferences. B only redistributes unchanged edge settings.',levels:[.05,.20,.50].map(amp=>{const rows=Array.from({length:16},(_,i)=>run(i,amp));const gaps=rows.map(([a,b])=>a-b);return {ampSemitones:amp,positive:gaps.filter(v=>v>0).length,tie:gaps.filter(v=>!v).length,reversed:gaps.filter(v=>v<0).length,min:Math.min(...gaps),max:Math.max(...gaps),rows};})};
+const p=path.join(__dirname,'RHYTHM_STRESS.json');fs.writeFileSync(p+'.tmp',JSON.stringify(out,null,2)+'\n');fs.renameSync(p+'.tmp',p);console.log(JSON.stringify(out));

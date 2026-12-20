@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100d1d">
+  <meta name="description" content="An offline instrument for listening to the motion of a graph in pitch-class space.">
+  <title>Chord Ecology · a listening laboratory</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="engine.js" defer></script>
+  <link rel="stylesheet" href="championship.css">
+  <script src="championship-engine.js" defer></script>
+  <script src="championship-presets.js" defer></script>
+  <script src="harmony.js" defer></script>
+  <script src="championship.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a href="#mode-nav" class="skip">Skip to instrument</a>
+  <main class="shell championship" data-mode="play">
+    <header class="masthead">
+      <div class="brand"><span aria-hidden="true" class="brand-icon"><i></i><i></i><i></i></span> RELATIONAL AUDIO LAB <span class="rule"></span> 01</div>
+      <span class="offline"><i></i> OFFLINE INSTRUMENT</span>
+    </header>
+
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">Pitch class × nonlinear dynamics</p>
+      <h1 id="title">Chord <em>Ecology</em></h1>
+      <p class="lede">Same starting chord. Reassign its links and hear the two versions diverge.</p>
+      <div class="hero-controls">
+        <button type="button" class="primary play-only" id="hear-wiring">Hear why wiring matters</button>
+        <button type="button" class="secondary" id="start-session" aria-pressed="false">Start audio &amp; motion</button>
+        <button type="button" class="secondary" id="listen-rhythm">Play rhythm excerpt</button>
+        <span id="stage-state">Sound off · model paused</span>
+      </div>
+      <div class="rhythm-player">
+        <div class="rhythm-transport">
+          <audio id="rhythm-preview" controls preload="none" hidden aria-label="Rendered rhythm preview"></audio>
+          <button type="button" class="quiet" id="stop-rhythm" hidden>Stop preview</button>
+        </div>
+        <p id="rhythm-segment" role="status" aria-atomic="true" hidden></p>
+        <p id="rhythm-result" role="status"></p>
+        <a id="download-rhythm" download="chord-ecology-rhythm.wav" hidden>Download rhythm WAV</a>
+      </div>
+    </section>
+
+    <nav class="mode-nav" id="mode-nav" aria-label="Instrument views">
+      <button type="button" data-mode-button="play" aria-current="page">Play</button>
+      <button type="button" data-mode-button="lab">Laboratory</button>
+      <button type="button" data-mode-button="discovery">Discovery</button>
+    </nav>
+    <section class="discovery panel" id="discovery" aria-labelledby="discovery-title" hidden>
+      <span class="eyebrow">03 / DISCOVERY</span>
+      <h2 id="discovery-title">What can a chord become?</h2>
+      <p>Load a recipe into the same instrument. Recipes start paused so you can hear them from the beginning.</p>
+      <div id="recipes" class="recipes"></div>
+    </section>
+
+    <section class="lab" id="instrument" aria-label="Instrument">
+      <div class="scope panel">
+        <div class="scope-top">
+          <div><span class="eyebrow">01 / PITCH SPACE</span><h2 id="instrument-title" tabindex="-1">Interval field</h2></div>
+          <div class="segments" role="group" aria-label="Select the network to see and hear">
+            <button type="button" id="monitorA" aria-pressed="true"><span class="swatch mint"></span>A <span class="hide-xs">original</span></button>
+            <button type="button" id="monitorB" aria-pressed="false"><span class="swatch purple"></span>B <span class="hide-xs">scrambled</span></button>
+          </div>
+        </div>
+        <div class="field">
+          <canvas id="wheel" width="640" height="460" aria-label="Pitch-class wheel. Voice positions represent continuous pitches and links show coupling." role="img"></canvas>
+          <div class="field-label"><span id="networkLabel">A / ORIGINAL</span><span><strong id="clock">0.00</strong> <abbr title="Model progression, not playback seconds">s</abbr></span></div>
+        </div>
+        <div class="field-foot">
+          <p><span class="hint-icon" aria-hidden="true">↻</span> Drag a voice around the octave, or nudge it one semitone.</p>
+          <div class="nudge-wrap"><label class="visually-hidden" for="voice">Voice to nudge</label><select id="voice" aria-label="Voice to nudge"></select><button type="button" class="small quiet" id="nudge">+1 semitone</button></div>
+        </div>
+        <div id="voices" class="voices" aria-label="Current voice pitches"></div>
+        <div class="motion" id="motion-detail">
+          <div class="trace-head"><div><span class="eyebrow">02 / MOTION</span><h2>Pitch trails</h2></div><span>Past 8 model units</span></div>
+          <canvas id="trails" width="600" height="150" role="img" aria-label="Pitch-class history, one line per voice. At octave wrap the line restarts."></canvas>
+          <p class="motion-caption"><span class="pulse-mark" aria-hidden="true"></span><span id="pulse-label">Interval crossing lane. Marks show pairs passing through unison pitch class, not audio beats.</span></p>
+        </div>
+        <div class="trace lab-only">
+          <div class="trace-head"><div><span class="eyebrow">02 / OVER TIME</span><h2>Coherence</h2></div><p><span class="swatch mint"></span> A <span class="swatch purple"></span> B</p></div>
+          <canvas id="trace" width="640" height="130" aria-label="Phase coherence history for the original and scrambled networks" role="img"></canvas>
+          <div class="axis-caption"><span>earlier</span><span>current progression</span></div>
+        </div>
+      </div>
+
+      <aside class="sidebar" aria-label="Instrument controls">
+        <div class="panel settings">
+          <div class="side-title"><span class="eyebrow">03 / CONTROL SURFACE</span><h2>Shape the motion</h2></div>
+          <div class="transport">
+            <button type="button" id="play" class="primary" aria-pressed="false">Start motion</button>
+            <button type="button" id="listen" class="secondary" aria-pressed="false">Enable sound</button>
+            <button type="button" id="reset" class="icon-button" aria-label="Reset both networks" title="Reset both networks">↺</button>
+          </div>
+          <div class="section-line"></div>
+          <p class="control-label" id="presetLabel">Starting network</p>
+          <div class="preset-grid" role="group" aria-labelledby="presetLabel">
+            <button type="button" data-preset="lock" aria-pressed="false"><span>01</span> Converge</button>
+            <button type="button" data-preset="splay" aria-pressed="false"><span>02</span> Splay</button>
+            <button type="button" data-preset="frustrated" aria-pressed="true"><span>03</span> Frustrate</button>
+            <button type="button" data-preset="drift" aria-pressed="false"><span>04</span> Drift</button>
+          </div>
+          <p class="preset-description" id="presetDescription"></p>
+          <details class="sound-design">
+            <summary>Listen with rhythm</summary>
+            <p>Render a short excerpt from the selected network's current pitches. At different crossing thresholds, the same motion triggers different percussion sounds.</p>
+          </details>
+          <div class="sliders lab-only">
+            <div class="slider"><label for="coupling">Link pull</label><output id="couplingVal" for="coupling"></output><input type="range" id="coupling" min="-12" max="12" step=".05" value="1"></div>
+            <div class="slider"><label for="harmonic">Third-harmonic pull</label><output id="harmonicVal" for="harmonic"></output><input type="range" id="harmonic" min="0" max="2" step=".05" value=".5"></div>
+            <div class="slider"><label for="pace">Motion speed</label><output id="paceVal" for="pace"></output><input type="range" id="pace" min=".25" max="2" step=".05" value="1"></div>
+            <div class="slider"><label for="volume">Volume</label><output id="volumeVal" for="volume"></output><input type="range" id="volume" min="0" max="100" step="1" value="35"></div>
+          </div>
+          <div class="fields lab-only">
+            <label for="tonic">Tonic<select id="tonic"></select></label>
+            <form id="seedForm"><label for="seed">Seed</label><div class="seed-row"><input type="number" inputmode="numeric" id="seed" min="0" max="4294967295" step="1" value="2718"><button type="submit" class="small quiet" aria-label="Apply seed">Set</button></div></form>
+          </div>
+        </div>
+        <div class="panel readings lab-only" aria-label="Selected network statistics">
+          <div class="readings-head"><span class="eyebrow">04 / LIVE MEASURES</span><span id="readNetwork">A</span></div>
+          <div class="reading-grid">
+            <div><strong id="order">0.00</strong><span>coherence</span></div>
+            <div><strong id="spread">0.00</strong><span>spread</span></div>
+            <div><strong id="energy">0.00</strong><span>potential</span></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="lab-only lab-tools" aria-label="Experiments">
+      <div class="panel lab-card">
+        <span class="eyebrow">04 / BUILD A NETWORK</span><h2>Edit one link</h2>
+        <p>The edit changes A, then B is rebuilt by shuffling whole link settings over the same topology. Both runs restart from identical phases.</p>
+        <form id="edge-form">
+          <label for="edge-pair">Voice pair<select id="edge-pair"></select></label>
+          <div class="edge-grid">
+            <label for="edge-w">Strength<input type="number" id="edge-w" min="0" max="4" step="any" required></label>
+            <label for="edge-lag">Preferred interval (st)<input type="number" id="edge-lag" min="-6" max="6" step="any" required></label>
+          </div>
+          <div class="edge-controls"><button type="submit" class="primary">Apply link</button><button type="button" class="quiet" id="remove-edge">Remove link</button></div>
+          <p id="edge-status" role="status"></p>
+          <p id="edge-live"></p>
+        </form>
+      </div>
+      <div class="panel lab-card">
+        <span class="eyebrow">05 / RUN THE CONTROL</span><h2>Does the wiring matter?</h2>
+        <p>Compare closest pair and largest same-voice shift after 8 model units in a fresh matched run. Your live session stays where it is.</p>
+        <button type="button" class="secondary" id="run-proof">Run matched comparison</button>
+        <p id="proof" role="status">A is the original. B moves the same strength–interval pairs to different links.</p>
+      </div>
+    </section>
+
+    <section class="panel utility lab-only" aria-label="Capture and explanation">
+      <div>
+        <span class="eyebrow">05 / CAPTURE</span>
+        <h2>Keep the experiment</h2>
+        <p>Save both networks and their current state, or render eight seconds from the selected one. Files stay on your device.</p>
+      </div>
+      <div class="file-buttons">
+        <button type="button" class="secondary" id="wav">Export 8s WAV</button>
+        <button type="button" class="quiet" id="save">Save session</button>
+        <label class="button quiet" for="load">Load session<input type="file" id="load" accept="application/json,.json"></label>
+      </div>
+
+    </section>
+
+    <p id="notice" role="status" aria-live="polite"></p>
+    <details class="panel method">
+      <summary>What am I listening to?</summary>
+      <div class="method-copy">
+        <p><strong>The circle is an octave.</strong> An angle of 30° is one semitone. Rotating all voices by the same angle transposes the chord and leaves its internal intervals unchanged. Each voice is blended across octaves so the sound can pass the top of the wheel without an octave jump.</p>
+        <p><strong>Links set the dynamics.</strong> Each link compares its current interval with the offset it prefers. A nonlinear pull changes both voices in opposite directions. The third-harmonic term adds another pull with three cycles per octave. Voice drift can keep the chord moving. These are design choices, not proof that a graph composes by itself.</p>
+        <p><strong>A/B is a control.</strong> The two systems start with the same voices and use the same settings. B reassigns link strengths and preferred intervals to the same voice pairs. They run side by side; choose which to hear. Identical links can make some comparisons sound very similar.</p>
+        <p><strong>Read the measures.</strong> Coherence is 1 when all phases align; evenly spaced voices can have coherence 0. Spread is the mean shortest pair interval as a fraction of half an octave. Potential measures link tension, not loudness, musical quality or physical energy.</p>
+      </div>
+    </details>
+
+    <footer><span>CHORD ECOLOGY / CHAMPIONSHIP EDITION</span><span>NO SAMPLES · NO NETWORK · NO SEQUENCER</span></footer>
+    <noscript><p>This offline instrument needs JavaScript enabled in your browser.</p></noscript>
+  </main>
+</body>
+</html>

@@ -5,6 +5,7 @@
   const PHASE_COLORS = ["#a9f2ce","#ffae9e","#c8abff","#f2db92","#8ed9f0","#fca7d4"];
   const PITCH_NAMES = ["C","C♯","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
   const PRESETS = {
+    custom: "A loaded recipe supplies the starting graph, offsets and rates.",
     lock: "Positive links tend to hold voices together. Try nudging a voice and listen to what the network does next.",
     splay: "Repulsive links favour separation, making it possible to hear an arrangement spread out around the octave.",
     frustrated: "The links disagree on where to settle. Listen for the result of balancing incompatible interval preferences.",
@@ -315,6 +316,9 @@
     ].map((id) => [id, byId(id)]));
     const presetButtons = Array.from(document.querySelectorAll("[data-preset]"));
     const audio = createAudio();
+    let championship = null;
+    const extensions = window.ChampionshipEngine;
+    const selectionSeed = () => (seed ^ 0x9e3779b9) >>> 0;
 
     let preset = "frustrated", seed = DEFAULT_SEED, tonic = 48, pace = 1, volume = 0.35, monitor = "A";
     let aConfig, bConfig, aState, bState, history, voiceFields, selected = 0, lastSample = 0;
@@ -342,6 +346,7 @@
       el.pace.value = String(pace);
       el.volume.value = String(Math.round(volume * 100));
       updateSliderValues();
+      championship?.transport(running, listening);
     }
     function updateSliderValues() {
       el.couplingVal.value = aConfig.coupling.toFixed(2);
@@ -383,12 +388,46 @@
       aConfig = primary; bConfig = control;
       resetBoth();
     }
+    function installConfig(primary, label) {
+      engine.validateConfig(primary);
+      aConfig = primary; seed = primary.seed; preset = "custom";
+      bConfig = engine.shuffleConfig(primary, selectionSeed());
+      monitor = "A";
+      resetBoth();
+      notice(label + " loaded. Both networks start from the same pitches.");
+    }
+    function editLink(i, j, patch) {
+      if (!extensions) throw new Error("The link editor module is unavailable.");
+      const changed = extensions.editEdge(aConfig, i, j, patch);
+      aConfig = changed;
+      bConfig = engine.shuffleConfig(changed, selectionSeed());
+      resetBoth();
+      notice("Link " + (patch ? "updated" : "removed") + ". Matched A and B restarted.");
+    }
+    function snapshot() {
+      return { aConfig, bConfig, aState, bState, monitor, tonic, volume };
+    }
+    async function stageTransport() {
+      if (busyAudio) return;
+      busyAudio = true;
+      try {
+        if (running || listening) {
+          running = false; listening = false; lastTick = null; audio.stop(); sample();
+        } else {
+          await audio.start();
+          running = true; listening = true; lastTick = null; soundDirty = true;
+        }
+      } catch (error) { audio.stop(); listening = false; notice(error.message); }
+      finally { busyAudio = false; controls(); dirty = true; }
+    }
     function resetBoth() {
       aState = engine.createState(aConfig); bState = engine.createState(bConfig);
       // A meaningful wiring control shares exactly the same initial phases.
       bState = { ...bState, theta: aState.theta.slice(), t: aState.t };
       running = false; lastTick = null; accumulator = 0;
+      if (championship && listening) { audio.stop(); listening = false; }
       audio.clear(); makeVoiceFields(aConfig.n); resetHistory(); controls();
+      championship?.reset(aConfig);
       dirty = true;
     }
     function refresh(now) {
@@ -408,13 +447,16 @@
         });
         lastPaint = now;
       }
+      championship?.paint(cfg, st, monitor);
       dirty = false;
     }
     function frame(now) {
       if (lastTick !== null && running) {
         accumulator += Math.min(0.10, (now - lastTick) / 1000) * pace;
         while (accumulator >= DT) {
+          const previous = monitor === "A" ? aState : bState;
           aState = engine.step(aState, aConfig, DT); bState = engine.step(bState, bConfig, DT);
+          if (championship) championship.step(previous, ...current());
           accumulator -= DT;
           if (aState.t - lastSample >= 0.066) sample();
         }
@@ -432,9 +474,11 @@
       monitor = next;
       // Keep the oscillator banks when A/B changes. They ramp to the
       // new pitches without an abrupt stop or reload of the simulation.
+      championship?.clearTrails();
       controls(); dirty = true;
     }
     function changeVoice(i, delta) {
+      championship?.clearTrails();
       for (const st of [aState, bState]) st.theta[i] = engine.wrap(st.theta[i] + delta);
       sample();
       dirty = true;
@@ -492,13 +536,15 @@
       event.preventDefault();
       const next = el.seed.valueAsNumber;
       if (!Number.isInteger(next) || !bounded(next, 0, 0xffffffff)) { notice("Use a whole-number seed between 0 and 4,294,967,295."); return; }
-      install(preset, next);
+      if (preset === "custom") installConfig({ ...aConfig, seed: next }, "Current recipe");
+      else install(preset, next);
       notice("Both networks reset to seed " + next + ".");
     });
     for (const parameter of ["coupling", "harmonic"]) {
       el[parameter].addEventListener("input", () => {
         const value = el[parameter].valueAsNumber;
         aConfig = { ...aConfig, [parameter]: value }; bConfig = { ...bConfig, [parameter]: value };
+        championship?.clearTrails();
         updateSliderValues(); sample(); dirty = true;
       });
     }
@@ -571,7 +617,9 @@
         aConfig = primary; bConfig = control; aState = first; bState = second;
         ({ preset, seed, tonic, pace, volume, monitor } = raw);
         running = false; lastTick = null; accumulator = 0;
+        if (championship && listening) { audio.stop(); listening = false; }
         audio.clear(); makeVoiceFields(aConfig.n); resetHistory(); controls(); dirty = true;
+        championship?.reset(aConfig);
         notice("Session loaded. Start motion to continue.");
       } catch (error) { notice("Could not load session. " + (error.message || "The file is invalid.")); }
       finally { el.load.value = ""; }
@@ -591,6 +639,16 @@
       }, 15);
     });
 
+    if (window.ChampionshipUI) {
+      championship = window.ChampionshipUI.mount({
+        snapshot, installConfig, editLink, stageTransport, notice,
+        stopStage() {
+          running = false; listening = false; lastTick = null;
+          audio.stop(); controls(); dirty = true;
+        },
+        redraw() { dirty = true; }
+      });
+    }
     install(preset, seed);
     requestAnimationFrame(frame);
   }

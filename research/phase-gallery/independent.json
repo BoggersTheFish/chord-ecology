@@ -1,0 +1,475 @@
+{
+  "solver": "SciPy solve_ivp / DOP853",
+  "atol": 3e-13,
+  "rtol": 3e-13,
+  "max_step": 0.2,
+  "results": [
+    {
+      "id": "cluster-orbit",
+      "variants": {
+        "nominal": {
+          "max_pair_rms_gap_vs_JS": 9.549493289787534e-09,
+          "long_window_checks": [
+            {
+              "late_window_end": 48,
+              "best_grid_lag": 8.2,
+              "best_grid_rms": 0.0015515235502320118,
+              "discovery_lag": 8.2,
+              "discovery_lag_rms": 0.0015515235502320118
+            },
+            {
+              "late_window_end": 64,
+              "best_grid_lag": 8.2,
+              "best_grid_rms": 0.0014142014112297503,
+              "discovery_lag": 8.2,
+              "discovery_lag_rms": 0.0014142014112297503
+            },
+            {
+              "late_window_end": 80,
+              "best_grid_lag": 8.2,
+              "best_grid_rms": 0.0012745050025402124,
+              "discovery_lag": 8.2,
+              "discovery_lag_rms": 0.0012745050025402124
+            },
+            {
+              "late_window_end": 96,
+              "best_grid_lag": 8.2,
+              "best_grid_rms": 0.0011583647440327092,
+              "discovery_lag": 8.2,
+              "discovery_lag_rms": 0.0011583647440327092
+            }
+          ],
+          "phase_turns_ending_model_s96_at_discovery_lag": {
+            "between_group_mean_delta_turns": 1.0003732656416986,
+            "max_within_group_interval_delta_turns": 6.720658840504413e-06
+          }
+        },
+        "shuffled": {
+          "max_pair_rms_gap_vs_JS": 8.63876528450323e-09,
+          "long_window_checks": [
+            {
+              "late_window_end": 48,
+              "best_grid_lag": 15.8,
+              "best_grid_rms": 0.0025640486490323246,
+              "discovery_lag": 15.8,
+              "discovery_lag_rms": 0.0025640486490323246
+            },
+            {
+              "late_window_end": 64,
+              "best_grid_lag": 15.8,
+              "best_grid_rms": 0.0023834833699931143,
+              "discovery_lag": 15.8,
+              "discovery_lag_rms": 0.0023834833699931143
+            },
+            {
+              "late_window_end": 80,
+              "best_grid_lag": 15.8,
+              "best_grid_rms": 0.0022240051793607353,
+              "discovery_lag": 15.8,
+              "discovery_lag_rms": 0.0022240051793607353
+            },
+            {
+              "late_window_end": 96,
+              "best_grid_lag": 15.8,
+              "best_grid_rms": 0.0020837996990260895,
+              "discovery_lag": 15.8,
+              "discovery_lag_rms": 0.0020837996990260895
+            }
+          ],
+          "phase_turns_ending_model_s96_at_discovery_lag": {
+            "between_group_mean_delta_turns": 0.5001429538071447,
+            "max_within_group_interval_delta_turns": 1.0002847881615806
+          }
+        },
+        "uncoupled": {
+          "max_pair_rms_gap_vs_JS": 3.5311554322735293e-13,
+          "long_window_checks": [
+            {
+              "late_window_end": 48,
+              "best_grid_lag": 7.2,
+              "best_grid_rms": 0.2744637715343567,
+              "discovery_lag": 7.2,
+              "discovery_lag_rms": 0.2744637715343567
+            },
+            {
+              "late_window_end": 64,
+              "best_grid_lag": 7.2,
+              "best_grid_rms": 0.2744637715343896,
+              "discovery_lag": 7.2,
+              "discovery_lag_rms": 0.2744637715343896
+            },
+            {
+              "late_window_end": 80,
+              "best_grid_lag": 7.2,
+              "best_grid_rms": 0.2744637715344389,
+              "discovery_lag": 7.2,
+              "discovery_lag_rms": 0.2744637715344389
+            },
+            {
+              "late_window_end": 96,
+              "best_grid_lag": 7.2,
+              "best_grid_rms": 0.27446377153451407,
+              "discovery_lag": 7.2,
+              "discovery_lag_rms": 0.27446377153451407
+            }
+          ],
+          "phase_turns_ending_model_s96_at_discovery_lag": {
+            "between_group_mean_delta_turns": 0.9963037282783692,
+            "max_within_group_interval_delta_turns": 0.0745298702414027
+          }
+        },
+        "shuffledUncoupled": {
+          "max_pair_rms_gap_vs_JS": 3.5311554322735293e-13
+        },
+        "kick": {
+          "max_pair_rms_gap_vs_JS": 9.549493289787534e-09
+        },
+        "uncoupledKick": {
+          "max_pair_rms_gap_vs_JS": 3.480327640494948e-13
+        }
+      }
+    },
+    {
+      "id": "six-voice-slip",
+      "variants": {
+        "nominal": {
+          "max_pair_rms_gap_vs_JS": 3.7890305758250565e-08,
+          "long_window_checks": [
+            {
+              "late_window_end": 48,
+              "best_grid_lag": 15.4,
+              "best_grid_rms": 0.0020909850506033276,
+              "discovery_lag": 15.4,
+              "discovery_lag_rms": 0.0020909850506033276
+            },
+            {
+              "late_window_end": 64,
+              "best_grid_lag": 15.4,
+              "best_grid_rms": 0.0021545018077466834,
+              "discovery_lag": 15.4,
+              "discovery_lag_rms": 0.0021545018077466834
+            },
+            {
+              "late_window_end": 80,
+              "best_grid_lag": 15.4,
+              "best_grid_rms": 0.0029880175836940006,
+              "discovery_lag": 15.4,
+              "discovery_lag_rms": 0.0029880175836940006
+            },
+            {
+              "late_window_end": 96,
+              "best_grid_lag": 15.4,
+              "best_grid_rms": 0.004916695544583144,
+              "discovery_lag": 15.4,
+              "discovery_lag_rms": 0.004916695544583144
+            }
+          ],
+          "phase_turns_ending_model_s96_at_discovery_lag": {
+            "between_group_mean_delta_turns": 1.0022186526820303,
+            "max_within_group_interval_delta_turns": 0.0002898356871203665
+          }
+        },
+        "shuffled": {
+          "max_pair_rms_gap_vs_JS": 3.553721234065092e-08,
+          "long_window_checks": [
+            {
+              "late_window_end": 48,
+              "best_grid_lag": 2.0,
+              "best_grid_rms": 0.6943119716029212,
+              "discovery_lag": 2.0,
+              "discovery_lag_rms": 0.6943119716029212
+            },
+            {
+              "late_window_end": 64,
+              "best_grid_lag": 2.0,
+              "best_grid_rms": 0.24255218541324977,
+              "discovery_lag": 2.0,
+              "discovery_lag_rms": 0.24255218541324977
+            },
+            {
+              "late_window_end": 80,
+              "best_grid_lag": 2.0,
+              "best_grid_rms": 0.14777252289362797,
+              "discovery_lag": 2.0,
+              "discovery_lag_rms": 0.14777252289362797
+            },
+            {
+              "late_window_end": 96,
+              "best_grid_lag": 19.0,
+              "best_grid_rms": 0.2061716764833645,
+              "discovery_lag": 2.0,
+              "discovery_lag_rms": 1.0619924314067362
+            }
+          ],
+          "phase_turns_ending_model_s96_at_discovery_lag": {
+            "between_group_mean_delta_turns": 0.01710978609345605,
+            "max_within_group_interval_delta_turns": 0.02832687352533729
+          }
+        },
+        "uncoupled": {
+          "max_pair_rms_gap_vs_JS": 4.223261145768648e-13,
+          "long_window_checks": [
+            {
+              "late_window_end": 48,
+              "best_grid_lag": 6.6,
+              "best_grid_rms": 0.16082570323602255,
+              "discovery_lag": 6.6,
+              "discovery_lag_rms": 0.16082570323602255
+            },
+            {
+              "late_window_end": 64,
+              "best_grid_lag": 6.6,
+              "best_grid_rms": 0.16082570323602338,
+              "discovery_lag": 6.6,
+              "discovery_lag_rms": 0.16082570323602338
+            },
+            {
+              "late_window_end": 80,
+              "best_grid_lag": 6.6,
+              "best_grid_rms": 0.16082570323600437,
+              "discovery_lag": 6.6,
+              "discovery_lag_rms": 0.16082570323600437
+            },
+            {
+              "late_window_end": 96,
+              "best_grid_lag": 6.6,
+              "best_grid_rms": 0.16082570323600417,
+              "discovery_lag": 6.6,
+              "discovery_lag_rms": 0.16082570323600417
+            }
+          ],
+          "phase_turns_ending_model_s96_at_discovery_lag": {
+            "between_group_mean_delta_turns": 0.9847619517486276,
+            "max_within_group_interval_delta_turns": 0.04640981486808815
+          }
+        },
+        "shuffledUncoupled": {
+          "max_pair_rms_gap_vs_JS": 4.223261145768648e-13
+        },
+        "kick": {
+          "max_pair_rms_gap_vs_JS": 2.969472138923036e-08
+        },
+        "uncoupledKick": {
+          "max_pair_rms_gap_vs_JS": 4.0789889390395013e-13
+        }
+      }
+    },
+    {
+      "id": "rewired-resolution",
+      "variants": {
+        "nominal": {
+          "max_pair_rms_gap_vs_JS": 9.418099550714361e-09
+        },
+        "shuffled": {
+          "max_pair_rms_gap_vs_JS": 3.0926805627660574e-09
+        },
+        "uncoupled": {
+          "max_pair_rms_gap_vs_JS": 2.9516794178301784e-13
+        },
+        "shuffledUncoupled": {
+          "max_pair_rms_gap_vs_JS": 2.9516794178301784e-13
+        },
+        "kick": {
+          "max_pair_rms_gap_vs_JS": 9.418099550714361e-09
+        },
+        "uncoupledKick": {
+          "max_pair_rms_gap_vs_JS": 3.2691996729457654e-13
+        }
+      }
+    },
+    {
+      "id": "open-drift",
+      "variants": {
+        "nominal": {
+          "max_pair_rms_gap_vs_JS": 1.0002664207655375e-09,
+          "long_window_checks": [
+            {
+              "late_window_end": 48,
+              "best_grid_lag": 8.2,
+              "best_grid_rms": 1.553650187555937,
+              "discovery_lag": 8.2,
+              "discovery_lag_rms": 1.553650187555937
+            },
+            {
+              "late_window_end": 64,
+              "best_grid_lag": 8.6,
+              "best_grid_rms": 0.5868535741219866,
+              "discovery_lag": 8.2,
+              "discovery_lag_rms": 0.6940827614437204
+            },
+            {
+              "late_window_end": 80,
+              "best_grid_lag": 8.4,
+              "best_grid_rms": 0.9810689075344594,
+              "discovery_lag": 8.2,
+              "discovery_lag_rms": 1.00546298626672
+            },
+            {
+              "late_window_end": 96,
+              "best_grid_lag": 8.4,
+              "best_grid_rms": 0.6888808083897418,
+              "discovery_lag": 8.2,
+              "discovery_lag_rms": 0.7207355258137831
+            }
+          ],
+          "phase_turns_ending_model_s96_at_discovery_lag": {
+            "between_group_mean_delta_turns": 1.0300695908637485,
+            "max_within_group_interval_delta_turns": 0.9674997632802803
+          }
+        },
+        "shuffled": {
+          "max_pair_rms_gap_vs_JS": 1.0768290354615908e-09,
+          "long_window_checks": [
+            {
+              "late_window_end": 48,
+              "best_grid_lag": 8.4,
+              "best_grid_rms": 0.6895942497383348,
+              "discovery_lag": 8.4,
+              "discovery_lag_rms": 0.6895942497383348
+            },
+            {
+              "late_window_end": 64,
+              "best_grid_lag": 8.6,
+              "best_grid_rms": 1.2477092204123545,
+              "discovery_lag": 8.4,
+              "discovery_lag_rms": 1.265891254752904
+            },
+            {
+              "late_window_end": 80,
+              "best_grid_lag": 8.6,
+              "best_grid_rms": 0.7077696538158084,
+              "discovery_lag": 8.4,
+              "discovery_lag_rms": 0.7097806582658103
+            },
+            {
+              "late_window_end": 96,
+              "best_grid_lag": 8.6,
+              "best_grid_rms": 1.118329200575476,
+              "discovery_lag": 8.4,
+              "discovery_lag_rms": 1.1290784644252756
+            }
+          ],
+          "phase_turns_ending_model_s96_at_discovery_lag": {
+            "between_group_mean_delta_turns": 1.14274359346554,
+            "max_within_group_interval_delta_turns": 0.9188126567239296
+          }
+        },
+        "uncoupled": {
+          "max_pair_rms_gap_vs_JS": 4.0153743324344035e-13,
+          "long_window_checks": [
+            {
+              "late_window_end": 48,
+              "best_grid_lag": 8.2,
+              "best_grid_rms": 1.0755970880323455,
+              "discovery_lag": 8.2,
+              "discovery_lag_rms": 1.0755970880323455
+            },
+            {
+              "late_window_end": 64,
+              "best_grid_lag": 8.2,
+              "best_grid_rms": 1.0755970880323389,
+              "discovery_lag": 8.2,
+              "discovery_lag_rms": 1.0755970880323389
+            },
+            {
+              "late_window_end": 80,
+              "best_grid_lag": 8.2,
+              "best_grid_rms": 1.0755970880323389,
+              "discovery_lag": 8.2,
+              "discovery_lag_rms": 1.0755970880323389
+            },
+            {
+              "late_window_end": 96,
+              "best_grid_lag": 8.2,
+              "best_grid_rms": 1.07559708803234,
+              "discovery_lag": 8.2,
+              "discovery_lag_rms": 1.07559708803234
+            }
+          ],
+          "phase_turns_ending_model_s96_at_discovery_lag": {
+            "between_group_mean_delta_turns": 1.1078380161993004,
+            "max_within_group_interval_delta_turns": 0.893799724232753
+          }
+        },
+        "shuffledUncoupled": {
+          "max_pair_rms_gap_vs_JS": 4.0153743324344035e-13
+        },
+        "kick": {
+          "max_pair_rms_gap_vs_JS": 1.0228203518697821e-09
+        },
+        "uncoupledKick": {
+          "max_pair_rms_gap_vs_JS": 4.0418221558894445e-13
+        }
+      }
+    },
+    {
+      "id": "nudge-recover",
+      "variants": {
+        "nominal": {
+          "max_pair_rms_gap_vs_JS": 4.7279570890311415e-09
+        },
+        "shuffled": {
+          "max_pair_rms_gap_vs_JS": 1.756797089987405e-09
+        },
+        "uncoupled": {
+          "max_pair_rms_gap_vs_JS": 5.003035603572735e-13
+        },
+        "shuffledUncoupled": {
+          "max_pair_rms_gap_vs_JS": 5.003035603572735e-13
+        },
+        "kick": {
+          "max_pair_rms_gap_vs_JS": 4.7279570890311415e-09
+        },
+        "uncoupledKick": {
+          "max_pair_rms_gap_vs_JS": 5.114686187755929e-13
+        }
+      }
+    },
+    {
+      "id": "splay-shuffle-null",
+      "variants": {
+        "nominal": {
+          "max_pair_rms_gap_vs_JS": 1.9072577218188875e-09
+        },
+        "shuffled": {
+          "max_pair_rms_gap_vs_JS": 1.9072577218188875e-09
+        },
+        "uncoupled": {
+          "max_pair_rms_gap_vs_JS": 1.5353485912201158e-13
+        },
+        "shuffledUncoupled": {
+          "max_pair_rms_gap_vs_JS": 1.5353485912201158e-13
+        },
+        "kick": {
+          "max_pair_rms_gap_vs_JS": 2.9540880963987752e-09
+        },
+        "uncoupledKick": {
+          "max_pair_rms_gap_vs_JS": 1.5239062656011477e-13
+        }
+      }
+    },
+    {
+      "id": "published-frustrate-2718",
+      "variants": {
+        "nominal": {
+          "max_pair_rms_gap_vs_JS": 4.2250425517760053e-07
+        },
+        "shuffled": {
+          "max_pair_rms_gap_vs_JS": 5.664464224016365e-07
+        },
+        "uncoupled": {
+          "max_pair_rms_gap_vs_JS": 5.586355185882016e-14
+        },
+        "shuffledUncoupled": {
+          "max_pair_rms_gap_vs_JS": 5.586355185882016e-14
+        },
+        "kick": {
+          "max_pair_rms_gap_vs_JS": 4.2250425517760053e-07
+        },
+        "uncoupledKick": {
+          "max_pair_rms_gap_vs_JS": 5.508564850138954e-14
+        }
+      }
+    }
+  ]
+}

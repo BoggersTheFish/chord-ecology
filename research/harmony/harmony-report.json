@@ -1,0 +1,2008 @@
+{
+  "baseline": "212e569cb942859a37f6911f3ebf3b04381d3f3c",
+  "options": {
+    "sampleRate": 24000,
+    "secondsPerModel": 0.46,
+    "rootMidi": 50
+  },
+  "renders": {
+    "frustrated": {
+      "A": {
+        "peak": 0.33640486955433146,
+        "rms": 0.02750313949767316,
+        "seconds": 11.62,
+        "events": [
+          {
+            "t": 0.011826096979231971,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 0,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 0.1304080717566489,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 1.2111978735692723,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 0,
+            "accent": 0,
+            "direction": 1
+          }
+        ]
+      },
+      "B": {
+        "peak": 0.3474259515581407,
+        "rms": 0.03484994980735942,
+        "seconds": 11.62,
+        "events": [
+          {
+            "t": 0.0038469864845935317,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 0,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 0.20130470934124722,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 0.5495843270716899,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 12,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 5.8306430551337005,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 0,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 5.909858185213598,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 7.231883661090565,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 0,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 7.3353313697608495,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 7.655538061588852,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 0,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 7.837077663136753,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 7,
+            "accent": 0,
+            "direction": -1
+          }
+        ]
+      }
+    },
+    "drift": {
+      "A": {
+        "peak": 0.3575585907820431,
+        "rms": 0.032838487370967034,
+        "seconds": 11.62,
+        "events": [
+          {
+            "t": 0.20030724219809504,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 0.363155568735614,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 0.8351542662600175,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 1.3165943290540043,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 2.154731000841586,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 7,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 2.7523563952296284,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 0,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 3.9640407932220847,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 4.310380146086887,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 5.556749807738513,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 6.142749078377475,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 6.68035567134594,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 8.103104288563603,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 9.51846372513849,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 0,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 9.571317127205164,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 0,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 9.977901920972416,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 5,
+            "accent": 1,
+            "direction": -1
+          },
+          {
+            "t": 10.745691678643654,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 11.235033422797397,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 11.30399228673062,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 11.890805961601211,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 12.838648340809607,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 13.224543350912864,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 14.614168065210078,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 14.944946738037826,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 15.012317513138346,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 15.71812930267581,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 16.597927024795304,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 16.74090107283694,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 0,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 16.84206607438219,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 12,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 18.129096656062124,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 7,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 18.15986783367468,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 18.851606656074072,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 19.48918035237004,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 19.886171012708072,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 20.527412427031795,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 21.626155054444748,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 22.962916211245993,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 23.120043866318984,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          }
+        ]
+      },
+      "B": {
+        "peak": 0.4559419903228704,
+        "rms": 0.03139042785603637,
+        "seconds": 11.62,
+        "events": [
+          {
+            "t": 0.20203489202429029,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 0.3796773002367323,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 0.8707052545705348,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 1.3317857930717163,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 2.3166834480176064,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 7,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 2.712063913880781,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 0,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 4.162738942956585,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 4.210903638826438,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 5.384049918681249,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 6.394648617459168,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 6.540300818989545,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 7.906866166551013,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 9.391831465103571,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 0,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 9.561947473006942,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 0,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 9.849888479829868,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 5,
+            "accent": 1,
+            "direction": -1
+          },
+          {
+            "t": 10.632354311703073,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 11.162605921096876,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 11.325204112872465,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 11.804286133597419,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 13.024689210224178,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 13.072058277663134,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 14.388213867195129,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 14.389691332063327,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 12,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 15.163309089266006,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 15.476227645832667,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 16.536611805728683,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 0,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 16.543769181430186,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 12,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 17.13561105128963,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 17.820661899536542,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 18.050677269117156,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 18.989370921013652,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 7,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 19.127964148339,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 20.163244013501192,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 7,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 20.700768194828804,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 21.2201860533481,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 22.807925959117988,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 23.55244838066051,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          }
+        ]
+      }
+    },
+    "splay": {
+      "A": {
+        "peak": 0.28210460707870005,
+        "rms": 0.02320077501534529,
+        "seconds": 11.62,
+        "events": [
+          {
+            "t": 21.891289865935587,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          }
+        ]
+      },
+      "B": {
+        "peak": 0.28210460707870005,
+        "rms": 0.02320077501534529,
+        "seconds": 11.62,
+        "events": [
+          {
+            "t": 21.891289865935587,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          }
+        ]
+      }
+    },
+    "cluster-orbit": {
+      "A": {
+        "peak": 0.38962394317906274,
+        "rms": 0.0380920867577256,
+        "seconds": 11.62,
+        "events": [
+          {
+            "t": 0.005112866143065928,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 3,
+            "accent": 1,
+            "direction": -1
+          },
+          {
+            "t": 0.27255324216742854,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 3,
+            "accent": 1,
+            "direction": -1
+          },
+          {
+            "t": 0.6877393680577344,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 0,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 2.379700864991144,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 0,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 2.847274796883844,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 0,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 2.874235010494082,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 3.397151406382174,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 5.4765981041127905,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 5.770446674551601,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 6.459673547305622,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 6.868985710105112,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 7.064076674300294,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 8.313304775213766,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 8.583833803808687,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 9.279358987110648,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 7,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 10.618705305800164,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 5,
+            "accent": 1,
+            "direction": -1
+          },
+          {
+            "t": 11.066829926025303,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 11.601023566816634,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 13.674293008273757,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 13.968173206117154,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 14.657716486723752,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 15.066681700532897,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 12,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 15.26177440955054,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 12,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 16.51100034305286,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 0,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 16.781531382877763,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 0,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 17.477052757187096,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 0,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 18.38633874789074,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 0,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 19.26452559270261,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 19.798719307825902,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 21.871986709293456,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 22.165869918419414,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 22.85541229405968,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 23.264377727052587,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 23.45946971276698,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          }
+        ]
+      },
+      "B": {
+        "peak": 0.33528422767144994,
+        "rms": 0.03063930971970689,
+        "seconds": 11.62,
+        "events": [
+          {
+            "t": 0.016631525828867393,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 3,
+            "accent": 1,
+            "direction": -1
+          },
+          {
+            "t": 0.27431150608360555,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 0,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 0.39779041491918893,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 12,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 1.5404038424383244,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 3,
+            "accent": 1,
+            "direction": -1
+          },
+          {
+            "t": 2.602075522755981,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 3.087884920147721,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 4.930294610501325,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 8.056961416078137,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 8.439413940670324,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 8.800097754412798,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 9.939994294439648,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 10.175023538433994,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 10.447675444898003,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 3,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 10.494688474640189,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 5,
+            "accent": 1,
+            "direction": -1
+          },
+          {
+            "t": 11.848120219917504,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 12.203379345760677,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 12.858341543074028,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 17.9254215593005,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 19.179960839531645,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 20.718607113546213,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 23.48669101942153,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 0,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 23.845376903223972,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          }
+        ]
+      }
+    },
+    "six-voice-slip": {
+      "A": {
+        "peak": 0.3999065790158532,
+        "rms": 0.03031670296476444,
+        "seconds": 11.62,
+        "events": [
+          {
+            "t": 0.9200531609477088,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 0,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 1.1191408650788974,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 12,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 1.7432888888244467,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 2.235198744603456,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 2.2855416236368624,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 3.5883363204010053,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 7,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 3.6114754903695,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 7,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 3.616404163943215,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 7,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 3.999281250011138,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 4.585705262724307,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 4.588085963900188,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 4.62166264486175,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 8.096213558956281,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 10.997281994416094,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 7,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 11.951345032374883,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 12.009615250232663,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 12.090597975094154,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 15.879253660451235,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 7,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 15.88766686252231,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 5,
+            "accent": 1,
+            "direction": -1
+          },
+          {
+            "t": 17.236102760577612,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 12,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 17.598085489006642,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 12,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 17.61937198699622,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 12,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 18.491930914240044,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 18.752588241589233,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 5,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 18.984692713477735,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 0,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 19.004210376181693,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 0,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 19.004872937727637,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 0,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 19.43590441580514,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 19.9765511966832,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 19.979890436067866,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 20.014114760180256,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 23.48737406139904,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          }
+        ]
+      },
+      "A-ticks": {
+        "peak": 0.23461729713187332,
+        "rms": 0.01276872070823941,
+        "seconds": 11.62,
+        "events": [
+          {
+            "t": 0.9200531609477088,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 0,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 1.1191408650788974,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 12,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 1.7432888888244467,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 2.235198744603456,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 2.2855416236368624,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 3.5883363204010053,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 7,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 3.6114754903695,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 7,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 3.616404163943215,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 7,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 3.999281250011138,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 4.585705262724307,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 4.588085963900188,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 4.62166264486175,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 10,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 8.096213558956281,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 10.997281994416094,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 7,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 11.951345032374883,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 12.009615250232663,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 12.090597975094154,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 15.879253660451235,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 7,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 15.88766686252231,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 5,
+            "accent": 1,
+            "direction": -1
+          },
+          {
+            "t": 17.236102760577612,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 12,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 17.598085489006642,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 12,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 17.61937198699622,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 12,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 18.491930914240044,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 18.752588241589233,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 5,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 18.984692713477735,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 0,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 19.004210376181693,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 0,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 19.004872937727637,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 0,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 19.43590441580514,
+            "kind": "tick",
+            "voice": 1,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 19.9765511966832,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 19.979890436067866,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 20.014114760180256,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 23.48737406139904,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 3,
+            "accent": 0,
+            "direction": 1
+          }
+        ]
+      },
+      "B": {
+        "peak": 0.3275051787818971,
+        "rms": 0.02694240475970417,
+        "seconds": 11.62,
+        "events": [
+          {
+            "t": 1.7311776032999675,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 0,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 1.9329282207838274,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 12,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 3.0436144702873493,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 3.1694245797565213,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 3.5063937269693395,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 4.841258170954059,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 7,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 5.094442691931569,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 7,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 5.255497639262312,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 6.080653291496417,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 6.244152930320614,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 6.777674580574234,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 13.803454911922065,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 15.803821742442468,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 16.164338731272295,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 22.18369115417381,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 5,
+            "accent": 1,
+            "direction": -1
+          }
+        ]
+      },
+      "B-ticks": {
+        "peak": 0.19811846940401684,
+        "rms": 0.01096399548803898,
+        "seconds": 11.62,
+        "events": [
+          {
+            "t": 1.7311776032999675,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 0,
+            "accent": 0,
+            "direction": -1
+          },
+          {
+            "t": 1.9329282207838274,
+            "kind": "tick",
+            "voice": 2,
+            "tone": 12,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 3.0436144702873493,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 3.1694245797565213,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 3.5063937269693395,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 5,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 4.841258170954059,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 7,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 5.094442691931569,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 7,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 5.255497639262312,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 5,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 6.080653291496417,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 6.244152930320614,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 6.777674580574234,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 7,
+            "accent": 0,
+            "direction": 1
+          },
+          {
+            "t": 13.803454911922065,
+            "kind": "tick",
+            "voice": 4,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 15.803821742442468,
+            "kind": "tick",
+            "voice": 5,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 16.164338731272295,
+            "kind": "tick",
+            "voice": 3,
+            "tone": 10,
+            "accent": 1,
+            "direction": 1
+          },
+          {
+            "t": 22.18369115417381,
+            "kind": "bass",
+            "voice": 0,
+            "tone": 5,
+            "accent": 1,
+            "direction": -1
+          }
+        ]
+      }
+    }
+  }
+}

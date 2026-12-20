@@ -1,0 +1,90 @@
+{
+  "duration": 34,
+  "gain": 1,
+  "presets": "f1887948e3ad7dc13e8926f73a51fe22bb2f4b3657d1bab0a470ee458e3a8635",
+  "engine": "7084adf83513736a2d724ad92ecbe4f8143702a70a91c01018f0bdb408982c1b",
+  "audio": "f546b566ff4453523fa459b6fd4ae07e43132a33945e7aa660ddfabf017bb9bc",
+  "shots": [
+    {
+      "title": "COMMUNITY CYCLE",
+      "seed": 3189642073,
+      "sides": [
+        {
+          "peak": 0.353240966796875,
+          "events": 30,
+          "sha256": "1d5a9f010b8f89428e2c3aef95248475541ac81d6932e947690998bd0475a0ae"
+        }
+      ]
+    },
+    {
+      "title": "CLUSTER ORBIT",
+      "seed": 387279675,
+      "sides": [
+        {
+          "peak": 0.39208984375,
+          "events": 18,
+          "sha256": "f3837aacb41fc3d604f7e1ed3a9abf761e82d09c8a4c4040a2373881060448c7"
+        }
+      ]
+    },
+    {
+      "title": "OPEN DRIFT",
+      "seed": 56505648,
+      "sides": [
+        {
+          "peak": 0.360565185546875,
+          "events": 27,
+          "sha256": "73698c4e08f7e46af0eb617af85f4cc30f2dcba526318eaabced9dd1f60faeeb"
+        }
+      ]
+    },
+    {
+      "title": "SAME START / A",
+      "seed": 1457686847,
+      "sides": [
+        {
+          "peak": 0.342041015625,
+          "events": 5,
+          "sha256": "e37f9c34d73de6032225821052d0037b48719de99c7b8d793dd5ac2b02f3f712"
+        },
+        {
+          "peak": 0.3211669921875,
+          "events": 5,
+          "sha256": "dc48ac7c6c97c666a36b2e6779bd65f88836a6f053d5ab40caff1e3109c5fbd2"
+        }
+      ]
+    },
+    {
+      "title": "SAME START / B",
+      "seed": 1457686847,
+      "sides": [
+        {
+          "peak": 0.342041015625,
+          "events": 5,
+          "sha256": "e37f9c34d73de6032225821052d0037b48719de99c7b8d793dd5ac2b02f3f712"
+        },
+        {
+          "peak": 0.3211669921875,
+          "events": 5,
+          "sha256": "dc48ac7c6c97c666a36b2e6779bd65f88836a6f053d5ab40caff1e3109c5fbd2"
+        }
+      ]
+    },
+    {
+      "title": "SPLAY / NULL",
+      "seed": 2718,
+      "sides": [
+        {
+          "peak": 0.050140380859375,
+          "events": 0,
+          "sha256": "0567bfaab1e784092671ca8a03ef1cdf08d4adcca3e2c6e0f1912804819195ea"
+        },
+        {
+          "peak": 0.050140380859375,
+          "events": 0,
+          "sha256": "0567bfaab1e784092671ca8a03ef1cdf08d4adcca3e2c6e0f1912804819195ea"
+        }
+      ]
+    }
+  ]
+}

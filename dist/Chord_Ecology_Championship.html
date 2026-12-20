@@ -1,0 +1,2286 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100d1d">
+  <meta name="description" content="An offline instrument for listening to the motion of a graph in pitch-class space.">
+  <title>Chord Ecology · a listening laboratory</title>
+  <style data-inline="style.css">
+:root{
+  color-scheme:dark;--bg:#100d1d;--panel:#191428;--panel-in:#131020;--border:#302741;
+  --text:#f9f2fa;--body:#c5bbd5;--mute:#b3a6c5;--mint:#a9f2ce;--purple:#c8a9ff;
+  --warm:#ffb9a2;--gold:#f3dd9b;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1000px 670px at 15% -10%,#251b39 0%,#100d1d 70%);font:400 15px/1.55 var(--sans);color:var(--text);min-width:280px}
+button,input,select{font:inherit}
+button,.button{touch-action:manipulation}
+button,.button,select,input[type=number]{color:var(--text);background:#211a32;border:1px solid #413653;border-radius:9px;font-weight:650}
+button,.button{cursor:pointer;line-height:1.2;padding:10px 13px;min-height:42px;display:inline-flex;justify-content:center;align-items:center;text-align:center;gap:6px}
+button:disabled{opacity:.55;cursor:wait}
+button:hover,.button:hover{background:#302443;border-color:#6a577f}
+button:focus-visible,.button:focus-within,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+h1,h2,p{margin:0}
+h2{font-size:1.13rem;line-height:1.23;letter-spacing:-.019em;font-weight:730}
+.shell{width:min(calc(100% - 40px),1160px);margin:auto}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:13px;padding:19px 0 16px;border-bottom:1px solid var(--border)}
+.brand,.offline,.eyebrow,footer,.field-label,.axis-caption{font:600 .68rem/1.4 var(--mono);letter-spacing:.14em}
+.brand,.offline{display:flex;align-items:center;gap:11px;white-space:nowrap}
+.brand{color:#eadfff}
+.rule{width:16px;height:1px;background:#7a658e}
+.brand-icon{display:flex;gap:3px;align-items:center;height:18px}
+.brand-icon i{width:4px;border-radius:3px;height:11px;background:var(--mint);transform:rotate(23deg)}
+.brand-icon i:nth-child(2){height:17px;opacity:.75}.brand-icon i:nth-child(3){height:8px;opacity:.5}
+.offline{color:var(--mint);padding:6px 10px;border:1px solid #43534d;border-radius:99px;background:#20332f80}
+.offline i{height:6px;width:6px;background:var(--mint);border-radius:100%}
+.intro{padding:32px 0 29px}
+.eyebrow{color:var(--mint);text-transform:uppercase}
+.intro .eyebrow{color:var(--warm)}
+h1{font-family:Georgia,"Times New Roman",serif;line-height:1.08;font-size:clamp(3.1rem,8vw,6.25rem);font-weight:400;letter-spacing:-.068em;margin:0 0 10px;overflow-wrap:anywhere}
+h1 em{font-weight:400;color:var(--purple)}
+.lede{max-width:650px;color:var(--body);font-size:clamp(.96rem,2.3vw,1.09rem)}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,350px);gap:16px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;min-width:0}
+.scope,.settings,.readings,.utility,.method{padding:19px}
+.scope-top,.trace-head,.readings-head{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.scope-top h2,.trace-head h2,.side-title h2,.utility h2{margin-top:3px}
+.segments{display:flex;padding:3px;background:#100d1a;border:1px solid #3b314d;border-radius:11px;gap:2px}
+.segments button{padding:6px 8px;min-height:34px;border-color:transparent;background:transparent;font-size:.76rem;white-space:nowrap}
+.segments button[aria-pressed=true]{background:#302443;border-color:#59496d}
+.swatch{width:8px;height:8px;flex:none;background:var(--purple);display:inline-block;vertical-align:1px;border-radius:50%;margin-right:3px}
+.mint{background:var(--mint)}.purple{background:var(--purple)}
+.field{position:relative;margin-top:13px;border:1px solid #31283f;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 44%,#211730,#120f1d 68%)}
+#wheel{display:block;width:100%;height:clamp(260px,42vw,425px);touch-action:none}
+.field-label{position:absolute;inset:auto 12px 10px;display:flex;justify-content:space-between;pointer-events:none;color:var(--mute);letter-spacing:.09em}
+.field-label strong{font-size:.79rem;color:var(--text)}
+abbr[title]{text-decoration:none}
+.field-foot{margin-top:11px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.field-foot p{color:var(--mute);font-size:.79rem}
+.hint-icon{display:inline-block;margin-right:4px;color:var(--mint)}
+.nudge-wrap{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.small,.nudge-wrap select{min-height:34px;border-radius:7px;padding:4px 8px;font-size:.73rem}
+.nudge-wrap select{max-width:88px}
+.voices{display:grid;grid-template-columns:repeat(var(--voice-count,4),minmax(0,1fr));gap:6px;margin-top:10px}
+.voice-card{border:1px solid #332842;background:#171224;border-radius:8px;padding:6px 7px;display:flex;flex-wrap:wrap;gap:3px 6px;align-items:baseline}
+.voice-card span:first-child{color:var(--voice-color);font:750 .68rem/1 var(--mono)}
+.voice-card strong{font-size:.83rem;line-height:1.2;}
+.voice-card span:last-child{color:var(--mute);font:.6rem/1.2 var(--mono)}
+.trace{border-top:1px solid var(--border);margin-top:15px;padding-top:12px}
+.trace-head p{color:var(--mute);font:600 .72rem/1 var(--mono);white-space:nowrap;display:flex;align-items:center;gap:6px}
+.trace-head p .swatch:not(:first-child){margin-left:6px}
+#trace{display:block;width:100%;height:91px;margin-top:5px}
+.axis-caption{display:flex;justify-content:space-between;margin:-2px 0 0 26px;color:var(--mute);font-size:.62rem;letter-spacing:.06em}
+.sidebar{display:grid;gap:13px}
+.transport{display:grid;grid-template-columns:1.15fr 1fr auto;gap:6px;margin-top:15px}
+.transport button{font-size:.78rem;padding-inline:6px}
+.primary{background:var(--mint);border-color:var(--mint);color:#112920}
+.primary:hover{background:#c6ffde;color:#0a1c14;border-color:#c6ffde}
+.secondary{color:#ebdfff;background:#35254c;border-color:#634981}
+.secondary[aria-pressed=true]{color:var(--mint);border-color:#628775;background:#233932}
+.icon-button{width:40px;font-size:1.24rem!important}
+.quiet{background:#211a31;border-color:#443657}
+.section-line{height:1px;background:var(--border);margin:15px 0 11px}
+.control-label,.fields label,.slider label{color:var(--body);font-size:.81rem;font-weight:650}
+.preset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+.preset-grid button{min-height:38px;justify-content:flex-start;font-size:.81rem;padding:7px 9px;gap:7px}
+.preset-grid span{color:var(--mute);font:600 .63rem/1 var(--mono)}
+.preset-grid button[aria-pressed=true]{color:#fff4eb;border-color:#ad796c;background:#4b3037}
+.preset-grid button[aria-pressed=true] span{color:var(--warm)}
+.preset-description{color:var(--mute);font-size:.8rem;min-height:2.9em;margin-top:9px}
+.sliders{display:grid;gap:10px;margin-top:11px}
+.slider{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px;align-items:center}
+.slider output{font:650 .76rem/1.2 var(--mono);color:var(--mint)}
+.slider input{margin:0;grid-column:1/-1;min-width:0;width:100%;height:17px;accent-color:var(--purple);cursor:pointer}
+.fields{display:grid;grid-template-columns:.85fr 1.15fr;gap:9px;margin-top:16px}
+.fields form{margin:0;min-width:0}
+.fields label{display:block}
+.fields select,.fields input{display:block;width:100%;min-width:0;height:36px;padding:5px 8px;font-size:.82rem;margin-top:5px}
+.seed-row{display:flex;align-items:stretch;gap:5px}
+.seed-row button{margin-top:5px}
+.readings{padding-top:14px;padding-bottom:14px}
+.readings-head #readNetwork{font:700 .7rem/1 var(--mono);background:#263e34;color:var(--mint);border-radius:5px;padding:4px 6px}
+.reading-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.reading-grid div{display:grid;gap:4px;text-align:left}
+.reading-grid div+div{border-left:1px solid #392c4a;padding-left:8px}
+.reading-grid strong{font:600 clamp(.95rem,2.1vw,1.25rem)/1 var(--mono);color:var(--text);letter-spacing:-.035em}
+.reading-grid span{font:.69rem/1.2 var(--mono);color:var(--mute)}
+.utility{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;margin-top:15px}
+.utility p,.method-copy{font-size:.83rem;color:var(--mute);margin-top:4px}
+.file-buttons{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.file-buttons button,.file-buttons .button{font-size:.78rem;min-height:36px;padding:6px 9px}
+.file-buttons label{position:relative}
+.file-buttons input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+#notice{grid-column:1/-1;margin:0;color:var(--mint)}
+#notice:empty{display:none}
+.method{margin-top:10px;padding:14px 19px}
+.method summary{cursor:pointer;font-size:.9rem;font-weight:680}
+.method-copy{max-width:870px;display:grid;gap:9px;padding:8px 0 2px}
+.method-copy strong{color:var(--text)}
+footer{display:flex;justify-content:space-between;gap:8px;color:var(--mute);font-size:.62rem;padding:18px 0 25px}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:850px){.lab{grid-template-columns:minmax(0,1fr) minmax(274px,302px);gap:11px}.scope,.settings,.readings{padding:13px}.field-foot{flex-wrap:wrap}.transport{gap:4px}.transport button{font-size:.73rem}}
+@media(max-width:690px){
+  .shell{width:min(calc(100% - 24px),600px)}.lab{grid-template-columns:minmax(0,1fr);gap:11px}
+  .intro{padding:21px 0 18px}.masthead{padding:12px 0 11px;flex-wrap:wrap;row-gap:8px}
+  .scope,.settings,.readings,.utility,.method{padding:12px}
+  .utility{grid-template-columns:minmax(0,1fr)}.file-buttons{margin-top:3px}
+  .scope-top .eyebrow,.trace-head .eyebrow{font-size:.61rem}
+  .field-foot p{font-size:.72rem}.field-foot{gap:6px}
+  .nudge-wrap select,.nudge-wrap button{min-height:32px}
+  #wheel{height:clamp(252px,80vw,390px)}
+  .panel{border-radius:12px}
+  footer{display:grid}
+}
+@media(max-width:360px){.brand,.offline{font-size:.56rem;gap:5px}.hide-xs{display:none}.voices{grid-template-columns:repeat(3,minmax(0,1fr))}.field-foot{flex-wrap:wrap}.scope-top h2{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+
+</style>
+
+  <style data-inline="championship.css">
+/* Championship view: uses the baseline's tokens and controls without changing the submitted page. */
+.championship { --stage-mint:#b6f6d9; --stage-purple:#dcc8ff; }
+.championship .intro { padding-bottom:1rem; }
+.hero-controls,.mode-nav,.edge-controls { display:flex; flex-wrap:wrap; gap:.55rem; align-items:center; }
+.hero-controls { margin-top:1rem; }
+.hero-controls #stage-state { font-size:.82rem; color:var(--stage-mint); }
+.mode-nav { margin:.4rem 0 1rem; }
+.mode-nav button { min-height:44px; padding:.55rem .9rem; background:#121722; border:1px solid #484960; border-radius:.5rem; color:#f3eeff; }
+.mode-nav [aria-current] { background:var(--stage-purple); color:#151325; font-weight:700; }
+.championship :is(button,select,input,summary):focus-visible,.skip:focus-visible { outline:3px solid #ffe3a0; outline-offset:3px; }
+.skip { position:absolute; z-index:2; left:.6rem; top:.6rem; padding:.6rem; color:#101017; background:#ffe3a0; transform:translateY(-200%); }
+.skip:focus { transform:none; }
+.championship [hidden],.championship:not([data-mode="lab"]) .lab-only { display:none !important; }
+.championship .field { min-height:0; }
+.championship #wheel { height:clamp(225px,44vh,410px); }
+.championship .settings .transport button { min-height:44px; }
+.championship .motion { margin:1rem; min-width:0; border-top:1px solid #484960; padding-top:1rem; }
+.championship #trails { display:block; width:100%; height:120px; background:#111621; border-radius:.35rem; }
+.championship .trace-head > span { font-size:.73rem; color:#e2dbef; text-align:right; }
+.motion-caption { display:flex; gap:.5rem; align-items:baseline; font-size:.76rem; color:#e2dbef; }
+.pulse-mark { display:inline-block; width:.7rem; height:.18rem; background:#ffc176; flex:none; }
+.lab-tools,.recipes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem; margin:1rem 0; }
+.lab-card,.discovery { padding:1.1rem; }
+.lab-card p,.discovery p { color:#e2dbef; }
+.edge-grid { display:grid; gap:.5rem; grid-template-columns:repeat(2,minmax(0,1fr)); margin:.6rem 0; }
+#edge-form :is(input,select) { display:block; width:100%; min-width:0; min-height:44px; }
+#edge-status:empty,#notice:empty { display:none; }
+#notice { padding:.6rem; color:#ffe3a0; }
+.recipe { padding:.8rem; background:#171a2b; border:1px solid #484960; border-radius:.65rem; overflow-wrap:anywhere; }
+.recipe h3 { margin:.3rem 0; }
+.recipe .recipe-tag { color:var(--stage-mint); font-size:.72rem; font-weight:700; }
+.recipe button { min-height:44px; }
+.recipe details { margin:.4rem 0; font-size:.82rem; min-width:0; max-width:100%; }
+.recipe summary { overflow-wrap:anywhere; }
+.recipe pre {
+  box-sizing:border-box; min-width:0; width:100%; max-width:100%;
+  max-height:16rem; overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere;
+}
+@media(max-width:620px) {
+  .lab-tools,.recipes { grid-template-columns:1fr; }
+  .mode-nav button { padding:.5rem .65rem; }
+  .championship .intro { padding-top:.5rem; }
+  .championship .motion { margin:.75rem; }
+}
+.sound-design { margin-top:.75rem; font-size:.84rem; }
+.sound-design p { color:#e2dbef; }
+.rhythm-player audio { width:min(100%,21rem); display:block; margin-top:.7rem; }
+.rhythm-player p { color:#e2dbef; font-size:.84rem; }
+.rhythm-player p:empty { display:none; }
+
+.championship:not([data-mode="play"]) .play-only { display:none !important; }
+.rhythm-transport { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem; }
+.rhythm-transport:not(:has(audio[hidden])) { margin-top:.7rem; }
+.rhythm-transport audio { margin-top:0; }
+#rhythm-segment { color:var(--stage-mint); font-weight:700; }
+
+</style>
+
+
+
+
+
+</head>
+<body>
+  <a href="#mode-nav" class="skip">Skip to instrument</a>
+  <main class="shell championship" data-mode="play">
+    <header class="masthead">
+      <div class="brand"><span aria-hidden="true" class="brand-icon"><i></i><i></i><i></i></span> RELATIONAL AUDIO LAB <span class="rule"></span> 01</div>
+      <span class="offline"><i></i> OFFLINE INSTRUMENT</span>
+    </header>
+
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">Pitch class × nonlinear dynamics</p>
+      <h1 id="title">Chord <em>Ecology</em></h1>
+      <p class="lede">Same starting chord. Reassign its links and hear the two versions diverge.</p>
+      <div class="hero-controls">
+        <button type="button" class="primary play-only" id="hear-wiring">Hear why wiring matters</button>
+        <button type="button" class="secondary" id="start-session" aria-pressed="false">Start audio &amp; motion</button>
+        <button type="button" class="secondary" id="listen-rhythm">Play rhythm excerpt</button>
+        <span id="stage-state">Sound off · model paused</span>
+      </div>
+      <div class="rhythm-player">
+        <div class="rhythm-transport">
+          <audio id="rhythm-preview" controls preload="none" hidden aria-label="Rendered rhythm preview"></audio>
+          <button type="button" class="quiet" id="stop-rhythm" hidden>Stop preview</button>
+        </div>
+        <p id="rhythm-segment" role="status" aria-atomic="true" hidden></p>
+        <p id="rhythm-result" role="status"></p>
+        <a id="download-rhythm" download="chord-ecology-rhythm.wav" hidden>Download rhythm WAV</a>
+      </div>
+    </section>
+
+    <nav class="mode-nav" id="mode-nav" aria-label="Instrument views">
+      <button type="button" data-mode-button="play" aria-current="page">Play</button>
+      <button type="button" data-mode-button="lab">Laboratory</button>
+      <button type="button" data-mode-button="discovery">Discovery</button>
+    </nav>
+    <section class="discovery panel" id="discovery" aria-labelledby="discovery-title" hidden>
+      <span class="eyebrow">03 / DISCOVERY</span>
+      <h2 id="discovery-title">What can a chord become?</h2>
+      <p>Load a recipe into the same instrument. Recipes start paused so you can hear them from the beginning.</p>
+      <div id="recipes" class="recipes"></div>
+    </section>
+
+    <section class="lab" id="instrument" aria-label="Instrument">
+      <div class="scope panel">
+        <div class="scope-top">
+          <div><span class="eyebrow">01 / PITCH SPACE</span><h2 id="instrument-title" tabindex="-1">Interval field</h2></div>
+          <div class="segments" role="group" aria-label="Select the network to see and hear">
+            <button type="button" id="monitorA" aria-pressed="true"><span class="swatch mint"></span>A <span class="hide-xs">original</span></button>
+            <button type="button" id="monitorB" aria-pressed="false"><span class="swatch purple"></span>B <span class="hide-xs">scrambled</span></button>
+          </div>
+        </div>
+        <div class="field">
+          <canvas id="wheel" width="640" height="460" aria-label="Pitch-class wheel. Voice positions represent continuous pitches and links show coupling." role="img"></canvas>
+          <div class="field-label"><span id="networkLabel">A / ORIGINAL</span><span><strong id="clock">0.00</strong> <abbr title="Model progression, not playback seconds">s</abbr></span></div>
+        </div>
+        <div class="field-foot">
+          <p><span class="hint-icon" aria-hidden="true">↻</span> Drag a voice around the octave, or nudge it one semitone.</p>
+          <div class="nudge-wrap"><label class="visually-hidden" for="voice">Voice to nudge</label><select id="voice" aria-label="Voice to nudge"></select><button type="button" class="small quiet" id="nudge">+1 semitone</button></div>
+        </div>
+        <div id="voices" class="voices" aria-label="Current voice pitches"></div>
+        <div class="motion" id="motion-detail">
+          <div class="trace-head"><div><span class="eyebrow">02 / MOTION</span><h2>Pitch trails</h2></div><span>Past 8 model units</span></div>
+          <canvas id="trails" width="600" height="150" role="img" aria-label="Pitch-class history, one line per voice. At octave wrap the line restarts."></canvas>
+          <p class="motion-caption"><span class="pulse-mark" aria-hidden="true"></span><span id="pulse-label">Interval crossing lane. Marks show pairs passing through unison pitch class, not audio beats.</span></p>
+        </div>
+        <div class="trace lab-only">
+          <div class="trace-head"><div><span class="eyebrow">02 / OVER TIME</span><h2>Coherence</h2></div><p><span class="swatch mint"></span> A <span class="swatch purple"></span> B</p></div>
+          <canvas id="trace" width="640" height="130" aria-label="Phase coherence history for the original and scrambled networks" role="img"></canvas>
+          <div class="axis-caption"><span>earlier</span><span>current progression</span></div>
+        </div>
+      </div>
+
+      <aside class="sidebar" aria-label="Instrument controls">
+        <div class="panel settings">
+          <div class="side-title"><span class="eyebrow">03 / CONTROL SURFACE</span><h2>Shape the motion</h2></div>
+          <div class="transport">
+            <button type="button" id="play" class="primary" aria-pressed="false">Start motion</button>
+            <button type="button" id="listen" class="secondary" aria-pressed="false">Enable sound</button>
+            <button type="button" id="reset" class="icon-button" aria-label="Reset both networks" title="Reset both networks">↺</button>
+          </div>
+          <div class="section-line"></div>
+          <p class="control-label" id="presetLabel">Starting network</p>
+          <div class="preset-grid" role="group" aria-labelledby="presetLabel">
+            <button type="button" data-preset="lock" aria-pressed="false"><span>01</span> Converge</button>
+            <button type="button" data-preset="splay" aria-pressed="false"><span>02</span> Splay</button>
+            <button type="button" data-preset="frustrated" aria-pressed="true"><span>03</span> Frustrate</button>
+            <button type="button" data-preset="drift" aria-pressed="false"><span>04</span> Drift</button>
+          </div>
+          <p class="preset-description" id="presetDescription"></p>
+          <details class="sound-design">
+            <summary>Listen with rhythm</summary>
+            <p>Render a short excerpt from the selected network's current pitches. At different crossing thresholds, the same motion triggers different percussion sounds.</p>
+          </details>
+          <div class="sliders lab-only">
+            <div class="slider"><label for="coupling">Link pull</label><output id="couplingVal" for="coupling"></output><input type="range" id="coupling" min="-12" max="12" step=".05" value="1"></div>
+            <div class="slider"><label for="harmonic">Third-harmonic pull</label><output id="harmonicVal" for="harmonic"></output><input type="range" id="harmonic" min="0" max="2" step=".05" value=".5"></div>
+            <div class="slider"><label for="pace">Motion speed</label><output id="paceVal" for="pace"></output><input type="range" id="pace" min=".25" max="2" step=".05" value="1"></div>
+            <div class="slider"><label for="volume">Volume</label><output id="volumeVal" for="volume"></output><input type="range" id="volume" min="0" max="100" step="1" value="35"></div>
+          </div>
+          <div class="fields lab-only">
+            <label for="tonic">Tonic<select id="tonic"></select></label>
+            <form id="seedForm"><label for="seed">Seed</label><div class="seed-row"><input type="number" inputmode="numeric" id="seed" min="0" max="4294967295" step="1" value="2718"><button type="submit" class="small quiet" aria-label="Apply seed">Set</button></div></form>
+          </div>
+        </div>
+        <div class="panel readings lab-only" aria-label="Selected network statistics">
+          <div class="readings-head"><span class="eyebrow">04 / LIVE MEASURES</span><span id="readNetwork">A</span></div>
+          <div class="reading-grid">
+            <div><strong id="order">0.00</strong><span>coherence</span></div>
+            <div><strong id="spread">0.00</strong><span>spread</span></div>
+            <div><strong id="energy">0.00</strong><span>potential</span></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="lab-only lab-tools" aria-label="Experiments">
+      <div class="panel lab-card">
+        <span class="eyebrow">04 / BUILD A NETWORK</span><h2>Edit one link</h2>
+        <p>The edit changes A, then B is rebuilt by shuffling whole link settings over the same topology. Both runs restart from identical phases.</p>
+        <form id="edge-form">
+          <label for="edge-pair">Voice pair<select id="edge-pair"></select></label>
+          <div class="edge-grid">
+            <label for="edge-w">Strength<input type="number" id="edge-w" min="0" max="4" step="any" required></label>
+            <label for="edge-lag">Preferred interval (st)<input type="number" id="edge-lag" min="-6" max="6" step="any" required></label>
+          </div>
+          <div class="edge-controls"><button type="submit" class="primary">Apply link</button><button type="button" class="quiet" id="remove-edge">Remove link</button></div>
+          <p id="edge-status" role="status"></p>
+          <p id="edge-live"></p>
+        </form>
+      </div>
+      <div class="panel lab-card">
+        <span class="eyebrow">05 / RUN THE CONTROL</span><h2>Does the wiring matter?</h2>
+        <p>Compare closest pair and largest same-voice shift after 8 model units in a fresh matched run. Your live session stays where it is.</p>
+        <button type="button" class="secondary" id="run-proof">Run matched comparison</button>
+        <p id="proof" role="status">A is the original. B moves the same strength–interval pairs to different links.</p>
+      </div>
+    </section>
+
+    <section class="panel utility lab-only" aria-label="Capture and explanation">
+      <div>
+        <span class="eyebrow">05 / CAPTURE</span>
+        <h2>Keep the experiment</h2>
+        <p>Save both networks and their current state, or render eight seconds from the selected one. Files stay on your device.</p>
+      </div>
+      <div class="file-buttons">
+        <button type="button" class="secondary" id="wav">Export 8s WAV</button>
+        <button type="button" class="quiet" id="save">Save session</button>
+        <label class="button quiet" for="load">Load session<input type="file" id="load" accept="application/json,.json"></label>
+      </div>
+
+    </section>
+
+    <p id="notice" role="status" aria-live="polite"></p>
+    <details class="panel method">
+      <summary>What am I listening to?</summary>
+      <div class="method-copy">
+        <p><strong>The circle is an octave.</strong> An angle of 30° is one semitone. Rotating all voices by the same angle transposes the chord and leaves its internal intervals unchanged. Each voice is blended across octaves so the sound can pass the top of the wheel without an octave jump.</p>
+        <p><strong>Links set the dynamics.</strong> Each link compares its current interval with the offset it prefers. A nonlinear pull changes both voices in opposite directions. The third-harmonic term adds another pull with three cycles per octave. Voice drift can keep the chord moving. These are design choices, not proof that a graph composes by itself.</p>
+        <p><strong>A/B is a control.</strong> The two systems start with the same voices and use the same settings. B reassigns link strengths and preferred intervals to the same voice pairs. They run side by side; choose which to hear. Identical links can make some comparisons sound very similar.</p>
+        <p><strong>Read the measures.</strong> Coherence is 1 when all phases align; evenly spaced voices can have coherence 0. Spread is the mean shortest pair interval as a fraction of half an octave. Potential measures link tension, not loudness, musical quality or physical energy.</p>
+      </div>
+    </details>
+
+    <footer><span>CHORD ECOLOGY / CHAMPIONSHIP EDITION</span><span>NO SAMPLES · NO NETWORK · NO SEQUENCER</span></footer>
+    <noscript><p>This offline instrument needs JavaScript enabled in your browser.</p></noscript>
+  </main>
+<script data-inline="engine.js">
+/* Chord Ecology: the deterministic mathematical engine. No dependencies. */
+(function exposeChordEngine(factory) {
+  "use strict";
+  const api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  else globalThis.ChordEngine = api;
+})(function createChordEngine() {
+  "use strict";
+
+  const TAU = 2 * Math.PI;
+  const MAX_ANGLE = 1e6;
+  const MAX_MODEL_TIME = 1e9;
+  const MAX_SEED = 0xffffffff;
+
+  function bounded(value, name, low, high) {
+    if (typeof value !== "number" || !Number.isFinite(value)) {
+      throw new TypeError(name + " must be a finite number");
+    }
+    if (value < low || value > high) {
+      throw new RangeError(name + " is outside [" + low + ", " + high + "]");
+    }
+    return value;
+  }
+
+  function integer(value, name, low, high) {
+    bounded(value, name, low, high);
+    if (!Number.isInteger(value)) throw new TypeError(name + " must be an integer");
+    return value;
+  }
+
+  function object(value, name) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) {
+      throw new TypeError(name + " must be an object");
+    }
+  }
+
+  function finiteArray(value, name, length, low, high) {
+    if (!Array.isArray(value) || value.length !== length) {
+      throw new TypeError(name + " must contain exactly " + length + " numbers");
+    }
+    // Index explicitly so sparse arrays do not skip validation.
+    for (let i = 0; i < length; ++i) bounded(value[i], name + "[" + i + "]", low, high);
+  }
+
+  function modTurn(angle) {
+    const residue = angle % TAU;
+    const lifted = residue < 0 ? residue + TAU : residue;
+    return lifted === 0 || lifted === TAU ? 0 : lifted;
+  }
+
+  function wrap(angle) {
+    bounded(angle, "angle", -Number.MAX_VALUE, Number.MAX_VALUE);
+    return modTurn(angle);
+  }
+
+  function note(theta, rootMidi) {
+    bounded(rootMidi, "rootMidi", -128, 127);
+    return rootMidi + 12 * wrap(theta) / TAU;
+  }
+
+  function validateConfig(config) {
+    object(config, "config");
+    const n = integer(config.n, "config.n", 3, 6);
+    finiteArray(config.theta, "config.theta", n, -MAX_ANGLE, MAX_ANGLE);
+    finiteArray(config.omega, "config.omega", n, -16, 16);
+    bounded(config.coupling, "config.coupling", -12, 12);
+    bounded(config.harmonic, "config.harmonic", 0, 2);
+    integer(config.seed, "config.seed", 0, MAX_SEED);
+    if (!Array.isArray(config.edges) || config.edges.length > n * (n - 1) / 2) {
+      throw new TypeError("config.edges must be an array of unduplicated voice pairs");
+    }
+
+    const seen = new Set();
+    for (const edge of config.edges) {
+      object(edge, "edge");
+      const i = integer(edge.i, "edge.i", 0, n - 1);
+      const j = integer(edge.j, "edge.j", 0, n - 1);
+      const key = n * Math.min(i, j) + Math.max(i, j);
+      if (i === j || seen.has(key)) {
+        throw new RangeError("each undirected edge must join two different voices and appear once");
+      }
+      seen.add(key);
+      bounded(edge.w, "edge.w", 0, 4);
+      bounded(edge.lag, "edge.lag", -MAX_ANGLE, MAX_ANGLE);
+    }
+    return config;
+  }
+
+  function validateState(state, n) {
+    object(state, "state");
+    finiteArray(state.theta, "state.theta", n, -MAX_ANGLE, MAX_ANGLE);
+    bounded(state.t, "state.t", 0, MAX_MODEL_TIME);
+  }
+
+  function randomSource(seed) {
+    let state = integer(seed, "seed", 0, MAX_SEED);
+    return () => {
+      state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+      return state / 0x100000000;
+    };
+  }
+
+  function completeGraph(n, weights) {
+    const edges = [];
+    for (let i = 0; i < n; ++i) {
+      for (let j = i + 1; j < n; ++j) {
+        edges.push({ i, j, w: weights ? weights[edges.length] : 1, lag: 0 });
+      }
+    }
+    return edges;
+  }
+
+  function makeConfig(preset, seed = 1) {
+    const random = randomSource(seed);
+    const jitter = (base, width) => base.map(v => v + width * (2 * random() - 1));
+
+    let theta, omega, edges, coupling, harmonic;
+    switch (preset) {
+      case "lock":
+        theta = jitter([0.08, 0.90, 1.72, 2.52], 0.18);
+        omega = Array(4).fill(0.13);
+        edges = completeGraph(4, [0.7, 1.2, 0.95, 0.65, 1.3, 1.05]);
+        coupling = 2.25;
+        harmonic = 0;
+        break;
+      case "splay":
+        theta = jitter([0.18, 1.80, 4.25], 0.31);
+        omega = Array(3).fill(0.14);
+        edges = completeGraph(3);
+        coupling = -2.75;
+        harmonic = 0;
+        break;
+      case "frustrated":
+        theta = jitter([0.15, 0.78, 2.55, 5.35], 0.34);
+        omega = Array(4).fill(0.13);
+        // The preferred intervals around 0→1→2→3→0 sum to 15.5 semitones,
+        // not a whole octave: all four choices cannot hold at once.
+        edges = [
+          { i: 0, j: 1, w: 1.15, lag: TAU * 2.5 / 12 },
+          { i: 1, j: 2, w: 0.90, lag: TAU * 4 / 12 },
+          { i: 2, j: 3, w: 1.25, lag: TAU * 3 / 12 },
+          { i: 0, j: 3, w: 0.85, lag: -TAU * 6 / 12 },
+          { i: 0, j: 2, w: 0.42, lag: TAU * 7 / 12 },
+        ];
+        coupling = 1.9;
+        harmonic = 0.72;
+        break;
+      case "drift":
+        theta = jitter([0.04, 1.0, 2.5, 4.5], 0.35);
+        omega = jitter([-0.45, -0.15, 0.35, 0.86], 0.06);
+        edges = completeGraph(4, [1, 0.85, 1.2, 0.9, 0.7, 1.05]);
+        coupling = 0.26;
+        harmonic = 0.35;
+        break;
+      default:
+        throw new RangeError("unknown preset: expected lock, splay, frustrated, or drift");
+    }
+    return validateConfig({
+      n: theta.length,
+      theta: theta.map(modTurn),
+      omega,
+      edges,
+      coupling,
+      harmonic,
+      seed,
+    });
+  }
+
+  function createState(config) {
+    validateConfig(config);
+    return { theta: config.theta.map(modTurn), t: 0 };
+  }
+
+  function graphScales(config) {
+    const degrees = Array(config.n).fill(0);
+    let sum = 0;
+    for (const { i, j, w } of config.edges) {
+      degrees[i] += w;
+      degrees[j] += w;
+      sum += w;
+    }
+    return {
+      normalizer: Math.max(1, 2 * sum / config.n),
+      maxDegree: Math.max(...degrees),
+    };
+  }
+
+  function velocity(theta, config, scale) {
+    const result = config.omega.slice();
+    for (const { i, j, w, lag } of config.edges) {
+      const d = theta[j] - theta[i] - lag;
+      const force = scale * w * (Math.sin(d) + config.harmonic * Math.sin(3 * d));
+      // A single edge creates equal and opposite torques even for unequal degrees.
+      result[i] += force;
+      result[j] -= force;
+    }
+    return result;
+  }
+
+  function step(state, config, dt) {
+    validateConfig(config);
+    validateState(state, config.n);
+    bounded(dt, "dt", Number.MIN_VALUE, 1);
+    const t = state.t + dt;
+    bounded(t, "next time", 0, MAX_MODEL_TIME);
+    const { normalizer, maxDegree } = graphScales(config);
+    const scale = config.coupling / normalizer;
+    const gain = Math.abs(scale) * maxDegree;
+
+    // Bound both step angle and derivative scale for extreme sliders.
+    const maxRate = Math.max(...config.omega.map(Math.abs)) + gain * (1 + config.harmonic);
+    const maxSlope = 2 * gain * (1 + 3 * config.harmonic);
+    const substeps = Math.max(1, Math.ceil(dt * Math.max(60, maxRate, maxSlope)));
+    const h = dt / substeps;
+    let theta = state.theta.map(modTurn);
+    const offset = (base, slope, amount) => base.map((x, i) => x + amount * slope[i]);
+
+    for (let s = 0; s < substeps; ++s) {
+      const k1 = velocity(theta, config, scale);
+      const k2 = velocity(offset(theta, k1, h / 2), config, scale);
+      const k3 = velocity(offset(theta, k2, h / 2), config, scale);
+      const k4 = velocity(offset(theta, k3, h), config, scale);
+      theta = theta.map((x, i) => modTurn(
+        x + h * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) / 6
+      ));
+    }
+    return { theta, t };
+  }
+
+  function metrics(state, config) {
+    validateConfig(config);
+    validateState(state, config.n);
+    const theta = state.theta.map(modTurn);
+    const n = config.n;
+    let cosineMean = 0;
+    let sineMean = 0;
+    let totalDistance = 0;
+    let potential = 0;
+
+    for (let i = 0; i < n; ++i) {
+      cosineMean += Math.cos(theta[i]) / n;
+      sineMean += Math.sin(theta[i]) / n;
+      for (let j = i + 1; j < n; ++j) {
+        const difference = Math.abs(theta[i] - theta[j]);
+        totalDistance += Math.min(difference, TAU - difference);
+      }
+    }
+    for (const { i, j, w, lag } of config.edges) {
+      const d = theta[j] - theta[i] - lag;
+      potential += w * (Math.cos(d) + config.harmonic / 3 * Math.cos(3 * d));
+    }
+    const signedEnergy = -config.coupling / graphScales(config).normalizer * potential;
+    return {
+      order: Math.min(1, Math.hypot(cosineMean, sineMean)),
+      energy: signedEnergy || 0,
+      spread: totalDistance / (Math.PI * n * (n - 1) / 2),
+    };
+  }
+
+  function shuffleConfig(config, seed = config?.seed) {
+    validateConfig(config);
+    const random = randomSource(seed);
+    const copy = config.edges.map(({ w, lag }) => ({ w, lag }));
+
+    for (let i = copy.length - 1; i > 0; --i) {
+      const j = Math.floor(random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    if (copy.every((v, i) => v.w === config.edges[i].w && v.lag === config.edges[i].lag)) {
+      const different = copy.findIndex(v => v.w !== copy[0].w || v.lag !== copy[0].lag);
+      if (different > 0) [copy[0], copy[different]] = [copy[different], copy[0]];
+    }
+    return {
+      ...config,
+      theta: config.theta.slice(),
+      omega: config.omega.slice(),
+      edges: config.edges.map(({ i, j }, k) => ({ i, j, ...copy[k] })),
+    };
+  }
+
+  return Object.freeze({
+    TAU, wrap, note, validateConfig, makeConfig, createState, step, metrics, shuffleConfig,
+  });
+});
+
+</script>
+<script data-inline="championship-engine.js">
+/* Additive graph editing and phase observations. The submitted solver remains unchanged. */
+(function expose(factory) {
+  "use strict";
+  if (typeof module === "object" && module.exports) module.exports = factory(require("./engine"));
+  else globalThis.ChampionshipEngine = factory(globalThis.ChordEngine);
+})(function createChampionshipEngine(E) {
+  "use strict";
+  const { TAU } = E;
+  const toSemitones = x => 12 * x / TAU;
+  const fromSemitones = x => TAU * x / 12;
+
+  function signed(angle) {
+    const d = angle % TAU;
+    return d > Math.PI ? d - TAU : d < -Math.PI ? d + TAU : d || 0;
+  }
+
+  function editEdge(config, i, j, patch) {
+    E.validateConfig(config);
+    if (!Number.isInteger(i) || !Number.isInteger(j) || i < 0 || j < 0 || i >= config.n || j >= config.n || i === j) {
+      throw new RangeError("edit needs two different existing voice indices");
+    }
+    if (patch !== null && (!patch || typeof patch !== "object" || Array.isArray(patch) ||
+        Object.getPrototypeOf(patch) !== Object.prototype && Object.getPrototypeOf(patch) !== null ||
+        Object.keys(patch).some(key => key !== "w" && key !== "lag"))) {
+      throw new TypeError("edge patch must be {w, lag} (keys optional) or null");
+    }
+    const edges = config.edges.map(({i,j,w,lag}) => ({i,j,w,lag}));
+    const index = edges.findIndex(e => (e.i === i && e.j === j) || (e.i === j && e.j === i));
+    if (patch === null) {
+      if (index !== -1) edges.splice(index, 1);
+    } else {
+      const edge = index >= 0 ? edges[index] : {i: Math.min(i, j), j: Math.max(i, j), w:1, lag:0};
+      if (Object.hasOwn(patch, "w")) edge.w = patch.w;
+      if (Object.hasOwn(patch, "lag")) {
+        if (typeof patch.lag !== "number") throw new TypeError("edge lag must be numeric radians");
+        edge.lag = i === edge.i ? patch.lag : -patch.lag;
+        if (edge.lag === 0) edge.lag = 0;
+      }
+      if (index < 0) edges.push(edge);
+    }
+    return E.validateConfig({...config, theta:config.theta.slice(), omega:config.omega.slice(), edges});
+  }
+
+  function graph(config) {
+    const degrees = Array(config.n).fill(0);
+    let sum = 0;
+    for (const {i,j,w} of config.edges) {
+      degrees[i] += w;
+      degrees[j] += w;
+      sum += w;
+    }
+    return { degrees, scale: config.coupling / Math.max(1, 2 * sum / config.n) };
+  }
+
+  function signals(state, config) {
+    const metrics = E.metrics(state, config);
+    const {scale} = graph(config);
+    const theta = state.theta.map(E.wrap);
+    const velocity = config.omega.slice();
+    const edges = config.edges.map(({i,j,w,lag}) => {
+      const interval = theta[j] - theta[i];
+      const error = interval - lag;
+      const torque = scale * w * (Math.sin(error) + config.harmonic * Math.sin(3*error)) || 0;
+      velocity[i] += torque;
+      velocity[j] -= torque;
+      return {i,j,w,lag,intervalSemitones:toSemitones(E.wrap(interval)),errorSemitones:toSemitones(signed(error)),torque};
+    });
+    for (const edge of edges) edge.relativeRate = velocity[edge.j] - velocity[edge.i];
+    return {...metrics, velocity, edges};
+  }
+
+  // Interpolate the observed directed interval on (previous.t, current.t].
+  // A rate bound rules out full-wrap ambiguity, but cannot rule out an unobserved recrossing
+  // of the same threshold between samples. Call with successive steps under one fixed graph.
+  function crossings(previous, current, config, thresholdSemitones = 0) {
+    E.metrics(previous, config);
+    E.metrics(current, config);
+    if (typeof thresholdSemitones !== "number" || !Number.isFinite(thresholdSemitones)) {
+      throw new TypeError("crossing threshold must be finite");
+    }
+    if (thresholdSemitones < 0 || thresholdSemitones >= 12) throw new RangeError("crossing threshold must be in [0,12)");
+    const dt = current.t - previous.t;
+    if (!(dt > 0)) throw new RangeError("crossing times must increase");
+    const {degrees, scale} = graph(config);
+    const threshold = fromSemitones(thresholdSemitones);
+    const result = [];
+    for (const {i,j,w} of config.edges) {
+      if (!w) continue;
+      const rateBound = Math.abs(config.omega[j] - config.omega[i]) +
+        Math.abs(scale) * (1 + config.harmonic) * (degrees[i] + degrees[j]);
+      if (dt * rateBound >= Math.PI) throw new RangeError("crossings require a smaller sampling interval");
+      const a = previous.theta[j] - previous.theta[i];
+      const b = current.theta[j] - current.theta[i];
+      const delta = signed(b - a);
+      if (!delta) continue;
+      const direction = Math.sign(delta);
+      const distance = E.wrap(direction * (threshold - a));
+      if (distance > 0 && distance <= Math.abs(delta)) {
+        result.push({ i, j, t: previous.t + dt * (distance / Math.abs(delta)), thresholdSemitones, direction });
+      }
+    }
+    return result.sort((a,b) => a.t - b.t || a.i - b.i || a.j - b.j);
+  }
+
+  return Object.freeze({editEdge,signals,crossings});
+});
+
+</script>
+<script data-inline="championship-presets.js">
+/* Computational search fixtures. See the GENESIS experiment ledger for scoped evidence. */
+globalThis.ChampionshipPresets = [
+  {
+    "id": "cluster-orbit",
+    "name": "Cluster Orbit",
+    "family": "cycle",
+    "index": 4,
+    "seed": 387279675,
+    "shuffleSeed": 2300711554,
+    "config": {
+      "seed": 387279675,
+      "harmonic": 0,
+      "n": 4,
+      "theta": [
+        0.07972816908732058,
+        1.6611452342476696,
+        1.9015312641859055,
+        5.658014206262306
+      ],
+      "omega": [
+        -0.452732918523252,
+        -0.4423194782249629,
+        0.38939303137362,
+        0.45443261271342633
+      ],
+      "edges": [
+        {
+          "i": 0,
+          "j": 1,
+          "w": 1.0222640864085406,
+          "lag": -0.006366307544521987
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "w": 0.1255238132365048,
+          "lag": -0.20134848731104285
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "w": 0.10923396561760457,
+          "lag": -0.053248986764810984
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "w": 0.09784404690377416,
+          "lag": -0.014806099911220371
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "w": 0.10452315410133452,
+          "lag": -0.4239044287009165
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "w": 1.1351543236523867,
+          "lag": 0.21350065560545772
+        }
+      ],
+      "coupling": 1.25
+    },
+    "kick": {
+      "modelTime": 8,
+      "voice": 1,
+      "semitones": 1
+    }
+  },
+  {
+    "id": "six-voice-slip",
+    "name": "Six-Voice Slip",
+    "family": "slip",
+    "index": 18,
+    "seed": 3189642073,
+    "shuffleSeed": 539585248,
+    "config": {
+      "seed": 3189642073,
+      "harmonic": 0.6,
+      "n": 6,
+      "theta": [
+        0.2526034292578697,
+        0.5297107095271348,
+        -0.5945990918576718,
+        2.803250862881541,
+        2.5391631513834003,
+        2.671181707754731
+      ],
+      "omega": [
+        -0.4686345845321193,
+        -0.4452935678348876,
+        -0.48947560827247794,
+        0.4796650116820819,
+        0.4600948755862191,
+        0.46930990949971596
+      ],
+      "edges": [
+        {
+          "i": 0,
+          "j": 1,
+          "w": 1.0493415594100952,
+          "lag": 0
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "w": 1.3536042778752744,
+          "lag": 0
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "w": 0.5041816930137575,
+          "lag": 0.715194952627644
+        },
+        {
+          "i": 0,
+          "j": 4,
+          "w": 0.9159960615262389,
+          "lag": 0.1254874244797975
+        },
+        {
+          "i": 0,
+          "j": 5,
+          "w": 0.884164749223739,
+          "lag": 0.7486516825389118
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "w": 1.120223204046488,
+          "lag": 0
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "w": 0.7428625903446227,
+          "lag": 0.2528450383804739
+        },
+        {
+          "i": 1,
+          "j": 4,
+          "w": 0.9183165297936647,
+          "lag": 0.4254420751705766
+        },
+        {
+          "i": 1,
+          "j": 5,
+          "w": 0.5265677161458879,
+          "lag": -0.8683634611777962
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "w": 0.9757033178564162,
+          "lag": 0.6090342096984387
+        },
+        {
+          "i": 2,
+          "j": 4,
+          "w": 0.6550712589193135,
+          "lag": 1.0199760804884137
+        },
+        {
+          "i": 2,
+          "j": 5,
+          "w": 0.9694016025345773,
+          "lag": 0.19577473010867835
+        },
+        {
+          "i": 3,
+          "j": 4,
+          "w": 1.136724306922406,
+          "lag": 0
+        },
+        {
+          "i": 3,
+          "j": 5,
+          "w": 1.3214072069153189,
+          "lag": 0
+        },
+        {
+          "i": 4,
+          "j": 5,
+          "w": 1.0255179104395211,
+          "lag": 0
+        }
+      ],
+      "coupling": 0.9
+    },
+    "kick": {
+      "modelTime": 8,
+      "voice": 1,
+      "semitones": 1
+    }
+  },
+  {
+    "id": "rewired-resolution",
+    "name": "Rewired Resolution",
+    "family": "frustration",
+    "index": 40,
+    "seed": 1457686847,
+    "shuffleSeed": 3369463942,
+    "config": {
+      "seed": 1457686847,
+      "harmonic": 0,
+      "n": 4,
+      "theta": [
+        -0.063738548848778,
+        1.3224726497661323,
+        2.517847133241594,
+        5.0299541259650145
+      ],
+      "omega": [
+        0.062345784641802314,
+        0.21383720947429538,
+        0.1977565149962902,
+        0.19978051343932746
+      ],
+      "edges": [
+        {
+          "i": 0,
+          "j": 1,
+          "w": 0.7719260670244694,
+          "lag": -3.0849549945639563
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "w": 1.0582398161292077,
+          "lag": -1.540750033143306
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "w": 0.6344167046248913,
+          "lag": -2.18743400875519
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "w": 0.9134980857372283,
+          "lag": -0.8683734505083542
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "w": 1.0244238264858723,
+          "lag": 0.18649339507847193
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "w": 0.32477950006723405,
+          "lag": 2.2582481500369873
+        }
+      ],
+      "coupling": 1.9
+    },
+    "kick": {
+      "modelTime": 8,
+      "voice": 1,
+      "semitones": 1
+    }
+  },
+  {
+    "id": "open-drift",
+    "name": "Open Drift",
+    "family": "drift",
+    "index": 33,
+    "seed": 56505648,
+    "shuffleSeed": 2640923785,
+    "config": {
+      "seed": 56505648,
+      "harmonic": 0.25,
+      "n": 4,
+      "theta": [
+        -0.3080644648056477,
+        0.7272145411930979,
+        2.5146746031474323,
+        5.0742991415783765
+      ],
+      "omega": [
+        -0.8042731429543346,
+        -0.1194061557762325,
+        0.09242647468112408,
+        0.681638506129384
+      ],
+      "edges": [
+        {
+          "i": 0,
+          "j": 1,
+          "w": 1.4263611123431472,
+          "lag": 2.7422429970850764
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "w": 1.1489854622166602,
+          "lag": -2.2126176534122175
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "w": 1.5550267024431377,
+          "lag": -0.4381205609770822
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "w": 1.727889630338177,
+          "lag": -1.9413524931923187
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "w": 1.3533963691908864,
+          "lag": 1.6691848266251224
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "w": 1.4837584599386902,
+          "lag": -1.207158727166408
+        }
+      ],
+      "coupling": 0.18
+    },
+    "kick": {
+      "modelTime": 8,
+      "voice": 1,
+      "semitones": 1
+    }
+  },
+  {
+    "id": "nudge-recover",
+    "name": "Nudge / Recovery",
+    "family": "frustration",
+    "index": 68,
+    "seed": 2767444347,
+    "shuffleSeed": 985964738,
+    "config": {
+      "seed": 2767444347,
+      "harmonic": 0,
+      "n": 4,
+      "theta": [
+        -0.4864348850212991,
+        0.9035050840582699,
+        2.5305372536182404,
+        4.8525740635115655
+      ],
+      "omega": [
+        0.20832487147301434,
+        0.21334493270143867,
+        0.15076117567718028,
+        0.162600372005254
+      ],
+      "edges": [
+        {
+          "i": 0,
+          "j": 1,
+          "w": 1.3391223929822444,
+          "lag": -1.261005732441743
+        },
+        {
+          "i": 0,
+          "j": 2,
+          "w": 0.8386941105127335,
+          "lag": 1.1467204479323414
+        },
+        {
+          "i": 0,
+          "j": 3,
+          "w": 1.6633900262415409,
+          "lag": -2.901502492688035
+        },
+        {
+          "i": 1,
+          "j": 2,
+          "w": 0.6685664042830468,
+          "lag": -2.8596425869520825
+        },
+        {
+          "i": 1,
+          "j": 3,
+          "w": 1.335164301842451,
+          "lag": 0.5389129760714564
+        },
+        {
+          "i": 2,
+          "j": 3,
+          "w": 0.44100168347358704,
+          "lag": -2.7296802626881917
+        }
+      ],
+      "coupling": 1.25
+    },
+    "kick": {
+      "modelTime": 8,
+      "voice": 1,
+      "semitones": 1
+    }
+  }
+];
+
+</script>
+<script data-inline="harmony.js">
+/* Chord Ecology / HARMONY: deterministic phase-to-sound instrument. */
+(function (factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else globalThis.ChordHarmony = api;
+})(function () {
+  'use strict';
+  const TAU = 2 * Math.PI;
+  const SCALE = [0, 3, 5, 7, 10, 12]; // D minor pentatonic at the default root.
+  const wrap = x => ((x % TAU) + TAU) % TAU;
+  const shortest = x => x >= Math.PI ? x - TAU : (x < -Math.PI ? x + TAU : x);
+  const clamp = (x, lo, hi) => Math.max(lo, Math.min(x, hi));
+  const hertz = note => 440 * 2 ** ((note - 69) / 12);
+  const pitch = x => {
+    const s = 12 * wrap(x) / TAU;
+    return SCALE.reduce((a, b) => Math.abs(b - s) < Math.abs(a - s) ? b : a);
+  };
+
+  function validate(frames) {
+    if (!Array.isArray(frames) || frames.length < 2 || frames.length > 30001)
+      throw new RangeError('pass 2–30001 frames');
+    const count = frames[0]?.theta?.length;
+    if (!(count >= 3 && count <= 6)) throw new RangeError('pass 3–6 phase voices');
+    for (let k = 0; k < frames.length; k++) {
+      const cur = frames[k];
+      if (!Number.isFinite(cur?.t) || !Array.isArray(cur.theta) || cur.theta.length !== count)
+        throw new TypeError('frames must have finite t and a fixed theta array');
+      for (let j = 0; j < count; j++)
+        if (!Number.isFinite(cur.theta[j]) || cur.theta[j] < 0 || cur.theta[j] >= TAU)
+          throw new TypeError('theta must be finite, wrapped radians [0,2π)');
+      if (k && !(cur.t > frames[k - 1].t && cur.t - frames[k - 1].t <= 1 / 120 + 1e-10))
+        throw new RangeError('frame spacing must be positive and ≤ 1/120 model units');
+    }
+    return count;
+  }
+
+  // Half-open segment (a,b]; interpolating the nearest per-voice lift is
+  // unambiguous under the baseline RK engine limits with dt <= 1/120.
+  function emit(a, b, spacing, point) {
+    if (a === b) return;
+    const dir = Math.sign(b - a);
+    let k = dir > 0 ? Math.floor(a / spacing) + 1 : Math.ceil(a / spacing) - 1;
+    while (dir > 0 ? k * spacing <= b : k * spacing >= b) {
+      point((k * spacing - a) / (b - a), k, dir);
+      k += dir;
+    }
+  }
+
+  function eventScore(frames, n) {
+    const events = [];
+    for (let k = 1; k < frames.length; k++) {
+      const a = frames[k - 1], b = frames[k];
+      const d = a.theta.map((v, i) => shortest(b.theta[i] - v));
+      if (d.some(x => Math.abs(x) > 1.04)) throw new RangeError('phase jump exceeds baseline frame bound');
+      const t = f => a.t + f * (b.t - a.t);
+      const note = (i, f) => pitch(a.theta[i] + f * d[i]);
+      // Bass: anchor rotations to the two halves of the absolute compass.
+      emit(a.theta[0], a.theta[0] + d[0], Math.PI,
+        (f, boundary, direction) => events.push({t:t(f), kind:'bass', voice:0, tone:note(0, f), accent:Math.abs(boundary % 2), direction}));
+      // Hats: each voice crossing a corner relative to voice 0. Separate
+      // lanes remain separate; there is no quantization to elapsed time.
+      for (let i = 1; i < n; i++) {
+        const from = a.theta[i] - a.theta[0], to = from + d[i] - d[0];
+        emit(from, to, Math.PI / 2, (f, boundary, direction) => events.push({
+          t:t(f), kind:'tick', voice:i, tone:note(i, f), accent:Math.abs(boundary % 2), direction,
+        }));
+      }
+    }
+    return events.sort((a,b) => a.t-b.t || a.voice-b.voice);
+  }
+
+  function score(frames) {
+    return eventScore(frames, validate(frames));
+  }
+
+  function encode(left, right, rate) {
+    const bytes = new Uint8Array(44 + 4 * left.length), v = new DataView(bytes.buffer);
+    const name = (p,s) => {for(let i=0;i<s.length;i++) bytes[p+i]=s.charCodeAt(i);};
+    name(0,'RIFF'); v.setUint32(4,bytes.length-8,true); name(8,'WAVE');
+    name(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true);
+    v.setUint16(22,2,true); v.setUint32(24,rate,true); v.setUint32(28,4*rate,true);
+    v.setUint16(32,4,true); v.setUint16(34,16,true); name(36,'data'); v.setUint32(40,bytes.length-44,true);
+    let peak = 0, energy = 0;
+    for (let i = 0; i < left.length; i++) {
+      const process = x => 0.82 * Math.tanh(x / .82);
+      const a = process(left[i]), b = process(right[i]);
+      peak = Math.max(peak,Math.abs(a),Math.abs(b)); energy += (a*a+b*b)/2;
+      v.setInt16(44+4*i,Math.round(32767*a),true); v.setInt16(46+4*i,Math.round(32767*b),true);
+    }
+    return {wav:bytes, peak, rms:Math.sqrt(energy / left.length)};
+  }
+
+  function render(frames, {sampleRate=24000, secondsPerModel=.34, rootMidi=50, percussionOnly=false}={}) {
+    if (!Number.isInteger(sampleRate) || sampleRate < 8000 || sampleRate > 48000)
+      throw new RangeError('sampleRate must be an integer in [8000,48000]');
+    if (!Number.isFinite(secondsPerModel) || secondsPerModel < .1 || secondsPerModel > 2)
+      throw new RangeError('secondsPerModel is outside [.1,2]');
+    if (!Number.isFinite(rootMidi) || rootMidi < 35 || rootMidi > 59)
+      throw new RangeError('rootMidi is outside [35,59]');
+    const n=validate(frames), events=eventScore(frames,n);
+    const t0=frames[0].t, seconds=(frames.at(-1).t-t0)*secondsPerModel;
+    const tail=.58;
+    if (seconds > 32) throw new RangeError('audio longer than 32s');
+    const N=Math.ceil((seconds+tail)*sampleRate), left=new Float64Array(N), right=new Float64Array(N);
+    const pan = i => .5 + .65 * (i / (n-1) - .5);
+    const add = (k,y,p) => {left[k]+=y*Math.sqrt(1-p); right[k]+=y*Math.sqrt(p);};
+    if (!percussionOnly) {
+      const synth = Array.from({length:n},()=>({p:0,f:0}));
+      const smooth = 1-Math.exp(-1/(.023*sampleRate));
+      let k=0;
+      for (let m=0;m<N;m++) {
+        const time=m/sampleRate, t=t0+Math.min(time,seconds)/secondsPerModel;
+        while (k+1<frames.length-1 && frames[k+1].t<t) k++;
+        const a=frames[k], b=frames[k+1], frac=clamp((t-a.t)/(b.t-a.t),0,1);
+        const envelope=Math.min(1,time/.14)*Math.max(0,1-Math.max(0,time-seconds)/tail);
+        for (let i=0;i<n;i++) {
+          const x=a.theta[i]+frac*shortest(b.theta[i]-a.theta[i]);
+          const j=(i+1)%n;
+          const y=a.theta[j]+frac*shortest(b.theta[j]-a.theta[j]);
+          const relation=(1+Math.cos(y-x))/2;
+          const s=synth[i], target=hertz(rootMidi+pitch(x)+(i<2?0:12));
+          s.f=s.f ? s.f+smooth*(target-s.f) : target;
+          s.p=wrap(s.p+TAU*s.f/sampleRate);
+          const color=.16+.44*relation;
+          const tone=Math.sin(s.p)+color*.43*Math.sin(2*s.p)+color*.20*Math.sin(3*s.p);
+          add(m,envelope*.075* tone/n,pan(i));
+        }
+      }
+    }
+    for (const e of events) {
+      const start=Math.round((e.t-t0)*secondsPerModel*sampleRate);
+      const bass=e.kind==='bass', dur=bass?.52:(percussionOnly?.12:.41), p=bass?.5:pan(e.voice);
+      const f=hertz(rootMidi+e.tone+(bass?-12:12));
+      let noiseState=(Math.imul(e.voice+1,0x9e3779b9)+(e.accent?137:0)+(e.direction>0?1:0))>>>0;
+      let prev=0;
+      for(let j=0;j<Math.ceil(dur*sampleRate) && start+j<N;j++){
+        const t=j/sampleRate, fast=Math.min(1,t/.004), release=Math.min(1,(dur-t)/.018);
+        if(bass){
+          const kick=TAU*(49*t+1.37*(1-Math.exp(-27*t)));
+          const body=(Math.sin(kick)*.34*Math.exp(-19*t)+
+            (percussionOnly?0:(.24*Math.sin(TAU*f*t)+.045*Math.sin(TAU*2*f*t))*Math.exp(-8*t)));
+          add(start+j,body*fast*release*(e.accent?.78:1),p);
+        } else {
+          noiseState=(Math.imul(noiseState,1664525)+1013904223)>>>0;
+          const noise=noiseState / 2**31 - 1, high=noise-prev*.88; prev=noise;
+          const hat=(.093*high+.026*Math.sin(TAU*(1100+170*e.voice)*t))*Math.exp(-34*t);
+          const mallet=percussionOnly?0:(.13*Math.sin(TAU*f*t)+.018*Math.sin(TAU*f*2.76*t))*Math.exp(-11*t);
+          const velocity=e.accent?.58:1;
+          add(start+j,(hat+mallet)*fast*release*velocity,p);
+          const tap=start+j+Math.round(.087*sampleRate);
+          if(!percussionOnly && tap<N) add(tap,mallet*fast*release*velocity*.19,1-p);
+        }
+      }
+    }
+    return {...encode(left,right,sampleRate),sampleRate,events,secondsPerModel,seconds:N/sampleRate};
+  }
+  return Object.freeze({score,render});
+});
+
+</script>
+<script data-inline="championship.js">
+/* Private championship interface. The submitted engine owns simulation, audio and session state. */
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const pitchColors = ["#a9f2ce","#ffae9e","#c8abff","#f2db92","#8ed9f0","#fca7d4"];
+  const voice = i => String.fromCodePoint(65+i);
+  const DT = 1/120;
+  const semitones = rad => rad * 12 / (2*Math.PI);
+  const short = (a,b) => Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
+  const researchDescriptions = {
+    "cluster-orbit":"A search-selected recipe with two tightly linked pairs. Watch whether the pairs keep moving relative to one another.",
+    "six-voice-slip":"Two three-voice communities with weaker cross-links. Switch A/B to see whether regrouping the weights preserves the two groups.",
+    "rewired-resolution":"Incompatible target intervals. Compare what each arrangement settles toward.",
+    "open-drift":"Unequal voice rates sustain relative motion. Look for crossings without expecting a strict beat.",
+    "nudge-recovery":"A strongly connected graph. Try the same +1-semitone nudge in the matched A/B comparison."
+  };
+  const builtIns = [
+    ["frustrated","Same chord, different ending","The two networks differ only in where the same link settings are placed. Use A/B."],
+    ["splay","The control that should not change","All links have identical settings. Reassigning them leaves A and B unchanged."],
+    ["drift","Drift against pull","Voice rates compete with link pull. Try a higher strength in Laboratory."]
+  ];
+
+  // ChordHarmony emits fixed 44-byte PCM headers. Copy both
+  // payloads unchanged into one WAV so playback needs only one activation.
+  function concatenatePcm(a,b) {
+    const left=a.wav, right=b.wav, header=44;
+    const info=bytes=>new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+    const compatible=bytes=>bytes.length>header && info(bytes).getUint32(40,true)===bytes.length-header;
+    if (!compatible(left) || !compatible(right) ||
+        !left.subarray(8,40).every((value,i)=>value===right[i+8])) {
+      throw new Error("Cannot join incompatible WAV segments.");
+    }
+    const wav=new Uint8Array(left.length+right.length-header);
+    wav.set(left); wav.set(right.subarray(header),left.length);
+    const view=info(wav);
+    view.setUint32(4,wav.length-8,true);
+    view.setUint32(40,wav.length-header,true);
+    return wav;
+  }
+
+  function mount(controller) {
+    const E = window.ChordEngine, X = window.ChampionshipEngine;
+    const shell = document.querySelector(".championship");
+    if (!shell) return null;
+    let points = [], ticks = [], last = -Infinity, lastSignal = -Infinity, previewURL = null;
+    const canvas = $("trails"), modes = [...document.querySelectorAll("[data-mode-button]")], pair = $("edge-pair");
+    const motionReduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let liveConfig = null, boundary = null, previewTrigger = null;
+    const element = (type,text,cls) => {
+      const item = document.createElement(type);
+      if (text) item.textContent = text;
+      if (cls) item.className = cls;
+      return item;
+    };
+    function mode(next, focus = false) {
+      const discovery = next === "discovery";
+      shell.dataset.mode = next;
+      $("discovery").hidden = !discovery;
+      $("instrument").hidden = discovery;
+      for (const node of modes) {
+        if (node.dataset.modeButton === next) node.setAttribute("aria-current","page");
+        else node.removeAttribute("aria-current");
+      }
+      if (focus) $("instrument-title").focus();
+      controller.redraw();
+    }
+    function clearTrails() { points=[]; ticks=[]; last=-Infinity; lastSignal=-Infinity; }
+    function stopPreview() {
+      const audio = $("rhythm-preview");
+      audio.pause();
+      if (previewURL) {
+        audio.removeAttribute("src");
+        URL.revokeObjectURL(previewURL); previewURL=null;
+      }
+      boundary = null; previewTrigger = null;
+      audio.hidden = true;
+      $("stop-rhythm").hidden = true;
+      $("rhythm-segment").hidden = true;
+      $("rhythm-segment").textContent = "";
+      $("rhythm-result").textContent = "";
+      $("download-rhythm").hidden = true;
+      $("download-rhythm").removeAttribute("href");
+    }
+    function reset(cfg) {
+      clearTrails(); stopPreview(); liveConfig = cfg;
+      const key = pair.value;
+      pair.replaceChildren();
+      for (let i=0;i<cfg.n;i++) for (let j=i+1;j<cfg.n;j++) {
+        const node = element("option", voice(i)+" → "+voice(j));
+        node.value=i+":"+j; pair.append(node);
+      }
+      if ([...pair.options].some(option=>option.value===key)) pair.value=key;
+      updateEdge();
+      $("proof").textContent="A is the original. B moves the same strength–interval pairs to different links.";
+    }
+    function updateEdge() {
+      if (!liveConfig || !pair.value) return;
+      const [i,j] = pair.value.split(":").map(Number);
+      const edge = liveConfig.edges.find(e=>(e.i===i&&e.j===j)||(e.j===i&&e.i===j));
+      $("edge-w").value = edge ? String(edge.w) : "1";
+      const lag = edge ? semitones(edge.lag*(edge.i===i ? 1 : -1)) : 0;
+      $("edge-lag").value = String(((lag+6)%12+12)%12-6);
+      $("remove-edge").disabled = !edge || !X;
+      $("edge-status").textContent = edge ? "Existing link." : "No link. Apply to add it.";
+    }
+    function changeLink(remove) {
+      try {
+        const [i,j] = pair.value.split(":").map(Number);
+        const patch = remove ? null : {w:$("edge-w").valueAsNumber,lag:$("edge-lag").valueAsNumber*E.TAU/12};
+        controller.editLink(i,j,patch);
+        $("edge-status").textContent = "Link "+(remove?"removed":"updated")+". A and B restarted together.";
+      } catch(error) { $("edge-status").textContent = error.message; }
+    }
+    if (!X) for (const button of [pair,$("edge-w"),$("edge-lag"),$("edge-form").querySelector("button")]) button.disabled = true;
+    pair.addEventListener("change",()=>{updateEdge(); lastSignal=-Infinity; controller.redraw();});
+    $("edge-form").addEventListener("submit",event=>{event.preventDefault();changeLink(false);});
+    $("remove-edge").addEventListener("click",()=>changeLink(true));
+    for (const node of modes) node.addEventListener("click",()=>mode(node.dataset.modeButton));
+    $("start-session").addEventListener("click",()=>{stopPreview();void controller.stageTransport();});
+
+    function addCard(id,label,description,config,buttonText,action) {
+      const item = element("article",null,"recipe");
+      item.append(element("div",config?"COMPUTATIONAL SEARCH":"BUILT-IN RECIPE","recipe-tag"),element("h3",label),element("p",description));
+      if (config) {
+        item.append(element("p",config.n+" voices · Seed "+config.seed.toString()));
+        const detail=element("details");
+        detail.append(element("summary","Exact starting parameters"),element("pre",JSON.stringify(config,null,2)));
+        item.append(detail);
+      }
+      const button=element("button",buttonText,"secondary");
+      button.type="button"; button.dataset.combo=id;
+      button.addEventListener("click",()=>{action();mode("play",true);});
+      item.append(button); $("recipes").append(item);
+    }
+    for (const record of window.ChampionshipPresets || []) {
+      if (!Object.hasOwn(researchDescriptions,record.id)) continue;
+      addCard(record.id,record.name,researchDescriptions[record.id],record.config,"Load "+record.name,()=>controller.installConfig(record.config,record.name));
+    }
+    for (const [id,label,copy] of builtIns) addCard(id,label,copy,null,"Load "+label,()=>document.querySelector('[data-preset="'+id+'"]').click());
+
+    function transport(running,sounding) {
+      const active = running || sounding;
+      if (active && previewURL) stopPreview();
+      $("start-session").textContent = active ? "Pause & mute" : "Start audio & motion";
+      $("start-session").setAttribute("aria-pressed",String(active));
+      $("stage-state").textContent=(sounding?"Sound on":"Sound off")+" · "+(running?"model running":"model paused");
+    }
+    function step(previous,cfg,current) {
+      if (!X || shell.dataset.mode==="discovery") return;
+      // Always use consecutive RK4 steps; a display frame could conceal wraps.
+      ticks.push(...X.crossings(previous,current,cfg));
+      while (ticks.length && ticks[0].t < current.t-8) ticks.shift();
+    }
+    function paint(cfg,st,mon) {
+      if (shell.dataset.mode==="discovery") return;
+      const width = canvas.clientWidth, height = canvas.clientHeight;
+      if (!width || !height) return;
+      if (st.t>=last+.045) {
+        points.push({t:st.t,theta:st.theta.slice()});
+        while (points.length > 200 || points[0].t < st.t-8) points.shift();
+        last=st.t;
+      }
+      const scale=Math.min(window.devicePixelRatio||1,2);
+      if (canvas.width!==Math.round(width*scale) || canvas.height!==Math.round(height*scale)) {
+        canvas.width=Math.round(width*scale); canvas.height=Math.round(height*scale);
+      }
+      const ctx=canvas.getContext("2d"), left=21, right=width-7, top=9, bottom=height-24;
+      ctx.setTransform(scale,0,0,scale,0,0); ctx.clearRect(0,0,width,height);
+      const rightTime=Math.max(st.t,8), start=rightTime-8;
+      const x=t=>left+(t-start)*(right-left)/8, y=phase=>bottom-E.wrap(phase)*(bottom-top)/E.TAU;
+      ctx.font="10px monospace";ctx.fillStyle="#eee6fc";ctx.fillText("12",1,top+5);ctx.fillText("0",7,bottom+3);
+      ctx.strokeStyle="#55526a";
+      for (const level of [top,(top+bottom)/2,bottom,height-12]) {ctx.beginPath();ctx.moveTo(left,level);ctx.lineTo(right,level);ctx.stroke();}
+      ctx.lineWidth=motionReduced.matches?2.2:1.7;
+      for (let i=0;i<cfg.n;i++) {
+        ctx.beginPath();ctx.strokeStyle=pitchColors[i];let previous=null;
+        for (const sample of points) {
+          const phase=sample.theta[i], xx=x(sample.t), yy=y(phase);
+          if (previous===null || Math.abs(phase-previous)>Math.PI) ctx.moveTo(xx,yy);
+          else ctx.lineTo(xx,yy);
+          previous=phase;
+        }
+        ctx.stroke();
+        ctx.fillStyle=pitchColors[i];ctx.beginPath();ctx.arc(x(st.t),y(st.theta[i]),2.6,0,E.TAU);ctx.fill();
+      }
+      ctx.fillStyle="#ffc176";
+      for (const event of ticks) ctx.fillRect(x(event.t),height-18,2,12);
+      if (X && st.t>=lastSignal+.2) {
+        const number=ticks.length;
+        const latest=ticks.at(-1);
+        $("pulse-label").textContent=number
+          ? mon+": "+number+" connected-pair crossings in view. Latest: "+voice(latest.i)+"–"+voice(latest.j)+" near model "+latest.t.toFixed(2)+"."
+          : mon+": no connected-pair crossings in view. Marks represent pitch-class unisons, not audio beats.";
+        const [i,j] = pair.value.split(":").map(Number);
+        const link = X.signals(st,cfg).edges.find(e=>(e.i===i&&e.j===j)||(e.i===j&&e.j===i));
+        $("edge-live").textContent = link
+          ? mon+" live link: interval "+(link.i===i?link.intervalSemitones:(12-link.intervalSemitones)%12).toFixed(2)
+            +" st; residual "+(link.errorSemitones*(link.i===i?1:-1)).toFixed(2)
+            +" st; pull to "+voice(i)+" "+(link.torque*(link.i===i?1:-1)).toFixed(3)+" rad per model unit."
+          : mon+" has no active edge in this slot.";
+        lastSignal=st.t;
+      }
+    }
+    function buildFrames(cfg,current,seconds) {
+      const frames=[{t:0,theta:current.theta.slice()}];
+      for (let i=0;i<seconds/DT;i++) frames.push(E.step(frames.at(-1),cfg,DT));
+      return frames;
+    }
+    function distance(theta) {
+      const result=[];
+      for(let i=0;i<theta.length;i++) for(let j=i+1;j<theta.length;j++) result.push(semitones(short(theta[i],theta[j])));
+      return Math.min(...result);
+    }
+    $("run-proof").addEventListener("click",()=>{
+      const {aConfig,bConfig}=controller.snapshot();
+      const initial=E.createState(aConfig), a=buildFrames(aConfig,initial,8).at(-1), b=buildFrames(bConfig,initial,8).at(-1);
+      const max=Math.max(...a.theta.map((p,i)=>semitones(short(p,b.theta[i]))));
+      $("proof").textContent="Same starting pitches. After 8 model units: closest pair in A "+distance(a.theta).toFixed(2)+" st, in B "+distance(b.theta).toFixed(2)+" st. Largest A/B difference for the same voice: "+max.toFixed(2)+" st. No change to the live run.";
+    });
+    const rhythm = $("listen-rhythm"), wiring = $("hear-wiring"), preview = $("rhythm-preview");
+    const fixture = window.ChampionshipPresets?.find(entry=>entry.id==="six-voice-slip");
+    rhythm.disabled = !window.ChordHarmony;
+    wiring.disabled = !window.ChordHarmony || !fixture;
+    function updateSegment() {
+      if (boundary === null) return;
+      const caption = $("rhythm-segment");
+      const label = preview.ended ? "Finished · A then B"
+        : preview.currentTime < boundary ? "1 of 2 · A · Original wiring"
+        : "2 of 2 · B · Reassigned wiring";
+      if (caption.textContent !== label) caption.textContent = label;
+    }
+    for (const event of ["timeupdate","ended","seeking","play"]) preview.addEventListener(event,updateSegment);
+    $("stop-rhythm").addEventListener("click",()=>{
+      const launcher = previewTrigger;
+      stopPreview();
+      launcher?.focus();
+    });
+    function showPreview(wav, gain, filename, message, launcher, split = null) {
+      boundary = split; previewTrigger = launcher;
+      const url = URL.createObjectURL(new Blob([wav],{type:"audio/wav"}));
+      previewURL = url;
+      preview.src = url; preview.volume = gain; preview.hidden = false;
+      $("stop-rhythm").hidden = false;
+      $("download-rhythm").href = url; $("download-rhythm").download = filename; $("download-rhythm").hidden = false;
+      $("rhythm-result").textContent = message;
+      $("rhythm-segment").hidden = split === null;
+      if (split !== null) {
+        $("rhythm-segment").textContent = "1 of 2 · A · Original wiring";
+      }
+      preview.play().catch(()=>{
+        if (previewURL === url) $("rhythm-result").textContent += " Tap the audio player’s play control to hear it.";
+      });
+    }
+    wiring.addEventListener("click",()=>{
+      try {
+        stopPreview(); controller.stopStage();
+        const {config,shuffleSeed} = fixture, initial = E.createState(config);
+        const control = E.shuffleConfig(config,shuffleSeed);
+        const options = {rootMidi:50,secondsPerModel:.46};
+        const a = window.ChordHarmony.render(buildFrames(config,initial,24),options);
+        const b = window.ChordHarmony.render(buildFrames(control,initial,24),options);
+        const ticksIn = result => result.events.filter(event=>event.kind==="tick").length;
+        showPreview(concatenatePcm(a,b),.46,"chord-ecology-six-voice-slip-ab.wav",
+          "Six-Voice Slip · identical starting pitches and synth. A: "+ticksIn(a)+" relative ticks; B: "+ticksIn(b)+
+          " relative ticks in the same 24 model units. Only the assignment of link settings changes.",
+          wiring,a.seconds);
+      } catch(error) { $("rhythm-result").textContent = error.message; }
+    });
+    rhythm.addEventListener("click",()=>{
+      try {
+        stopPreview(); controller.stopStage();
+        const {aConfig,bConfig,aState,bState,monitor,tonic,volume}=controller.snapshot();
+        const fromA=monitor==="A", st=fromA?aState:bState;
+        const rendered=window.ChordHarmony.render(buildFrames(fromA?aConfig:bConfig,st,18),{rootMidi:tonic,secondsPerModel:.46});
+        showPreview(rendered.wav,Math.min(volume,.5),"chord-ecology-rhythm.wav",
+          monitor+" from model "+st.t.toFixed(2)+": "+rendered.events.length+
+          " sonified threshold events. Rhythm timing follows phase crossings; instruments and thresholds are designed.",rhythm);
+      } catch(error) { $("rhythm-result").textContent = error.message; }
+    });
+    document.addEventListener("visibilitychange",()=>{if(document.hidden) stopPreview();});
+    window.addEventListener("pagehide",stopPreview);
+    for (const id of ["monitorA","monitorB","nudge"]) $(id).addEventListener("click",stopPreview);
+    return {transport,reset,step,paint,clearTrails};
+  }
+  window.ChampionshipUI = Object.freeze({mount});
+})();
+
+</script>
+<script data-inline="app.js">
+(() => {
+  "use strict";
+
+  const byId = (id) => document.getElementById(id);
+  const PHASE_COLORS = ["#a9f2ce","#ffae9e","#c8abff","#f2db92","#8ed9f0","#fca7d4"];
+  const PITCH_NAMES = ["C","C♯","D","E♭","E","F","F♯","G","A♭","A","B♭","B"];
+  const PRESETS = {
+    custom: "A loaded recipe supplies the starting graph, offsets and rates.",
+    lock: "Positive links tend to hold voices together. Try nudging a voice and listen to what the network does next.",
+    splay: "Repulsive links favour separation, making it possible to hear an arrangement spread out around the octave.",
+    frustrated: "The links disagree on where to settle. Listen for the result of balancing incompatible interval preferences.",
+    drift: "Voices move at different rates. Try stronger link pull and see which relationships hold."
+  };
+  const DT = 1 / 120;
+  const FORMAT = "chord-ecology/1";
+  const DEFAULT_SEED = 2718;
+  const TAU = 2 * Math.PI;
+  const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+  const signedAngle = (x) => ((x + Math.PI) % TAU + TAU) % TAU - Math.PI;
+  const wrap = (x) => (x % TAU + TAU) % TAU;
+  const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
+  const octaveWeight = (midi) => Math.abs(midi - 60) < 18 ? Math.cos(Math.PI * (midi - 60) / 36) ** 2 : 0;
+  const voiceName = (i) => String.fromCharCode(65 + i);
+  const bounded = (v, lo, hi) => typeof v === "number" && Number.isFinite(v) && v >= lo && v <= hi;
+
+  function pitchText(midi) {
+    const nearest = Math.round(midi);
+    const cents = Math.round(100 * (midi - nearest));
+    return { note: PITCH_NAMES[((nearest % 12) + 12) % 12], cents: cents === 0 ? "0¢" : (cents > 0 ? "+" : "−") + Math.abs(cents) + "¢" };
+  }
+
+  // Both rendering paths use the same compact three-octave amplitude envelope.
+  // The integer octave index changes only when that partial has zero gain.
+  function eachPartial(midi, visit) {
+    for (let k = Math.ceil((42 - midi) / 12); k <= Math.floor((78 - midi) / 12); k++) {
+      const pitch = midi + 12 * k, weight = octaveWeight(pitch);
+      if (weight > 1e-8) visit(k, pitch, weight);
+    }
+  }
+
+  function createAudio() {
+    let ac = null, master = null, wave = null, banks = [], previous = [], unwrapped = [];
+    let enabled = false;
+    const normalizer = 1.5;
+    function retire(partial) {
+      const now = ac.currentTime;
+      partial.gain.gain.setTargetAtTime(0, now, 0.025);
+      partial.osc.stop(now + 0.16);
+    }
+    function clear() {
+      if (ac) for (const bank of banks) for (const partial of bank.values()) retire(partial);
+      banks = []; previous = []; unwrapped = [];
+    }
+    async function start() {
+      if (!ac) {
+        const Context = window.AudioContext || window.webkitAudioContext;
+        if (!Context) throw new Error("This browser does not support Web Audio.");
+        ac = new Context();
+        master = ac.createGain();
+        master.gain.value = 0;
+        master.connect(ac.destination);
+        wave = ac.createPeriodicWave(new Float32Array(3), new Float32Array([0, 0.82, 0.18]), { disableNormalization: true });
+      }
+      await ac.resume();
+      if (ac.state !== "running") throw new Error("Audio was not activated. Try tapping again.");
+      enabled = true;
+    }
+    function stop() {
+      enabled = false;
+      if (master) master.gain.setTargetAtTime(0, ac.currentTime, 0.025);
+      clear();
+    }
+    function update(angles, tonic, volume) {
+      if (!enabled || !ac || ac.state !== "running") return;
+      if (banks.length !== angles.length) {
+        clear();
+        banks = angles.map(() => new Map());
+        previous = angles.slice();
+        unwrapped = angles.slice();
+      }
+      const now = ac.currentTime;
+      master.gain.setTargetAtTime(0.20 * volume, now, 0.026);
+      angles.forEach((theta, i) => {
+        unwrapped[i] += signedAngle(theta - previous[i]);
+        previous[i] = theta;
+        // Bring unusually long-lived sessions back into a bounded octave
+        // index range; discarded partials ramp out and restart quietly.
+        if (Math.abs(unwrapped[i]) > 10000 * TAU) unwrapped[i] = wrap(unwrapped[i]);
+        const midi = tonic + 12 * unwrapped[i] / TAU;
+        const bank = banks[i], used = new Set();
+        eachPartial(midi, (k, pitch, weight) => {
+          used.add(k);
+          let v = bank.get(k);
+          if (!v) {
+            const osc = ac.createOscillator(), gain = ac.createGain();
+            osc.setPeriodicWave(wave);
+            osc.frequency.value = hz(pitch);
+            gain.gain.value = 0;
+            osc.connect(gain).connect(master);
+            osc.start(now);
+            v = { osc, gain };
+            bank.set(k, v);
+          }
+          v.osc.frequency.setTargetAtTime(hz(pitch), now, 0.026);
+          v.gain.gain.setTargetAtTime(weight / (normalizer * angles.length), now, 0.028);
+        });
+        for (const [k, partial] of bank) {
+          if (!used.has(k)) {
+            retire(partial);
+            bank.delete(k);
+          }
+        }
+      });
+    }
+    return { start, stop, update, clear };
+  }
+
+  function renderWav(engine, config, start, tonic, pace, volume) {
+    const rate = 24000, seconds = 8, count = seconds * rate;
+    const steps = Math.ceil(seconds * pace / DT) + 1, n = config.n;
+    const frames = [start.theta.slice()];
+    let state = { theta: start.theta.slice(), t: start.t };
+    for (let j = 1; j <= steps; j++) {
+      const next = engine.step(state, config, DT);
+      frames.push(next.theta.map((value, i) => frames[j - 1][i] + signedAngle(value - state.theta[i])));
+      state = next;
+    }
+
+    // A phase per octave layer gives reproducible, click-free synthesis.
+    const phases = Array.from({ length: n }, () => new Map());
+    const out = new ArrayBuffer(44 + count * 2), d = new DataView(out);
+    const chars = (offset, value) => {
+      for (let j = 0; j < value.length; j++) d.setUint8(offset + j, value.charCodeAt(j));
+    };
+    chars(0, "RIFF"); d.setUint32(4, 36 + count * 2, true); chars(8, "WAVE");
+    chars(12, "fmt "); d.setUint32(16, 16, true); d.setUint16(20, 1, true);
+    d.setUint16(22, 1, true); d.setUint32(24, rate, true); d.setUint32(28, rate * 2, true);
+    d.setUint16(32, 2, true); d.setUint16(34, 16, true); chars(36, "data");
+    d.setUint32(40, count * 2, true);
+
+    for (let s = 0; s < count; s++) {
+      const frame = s * pace / (rate * DT), index = Math.floor(frame), fraction = frame - index;
+      const left = frames[index], right = frames[index + 1];
+      let mix = 0;
+      for (let i = 0; i < n; i++) {
+        const midi = tonic + (12 / TAU) * (left[i] + fraction * (right[i] - left[i]));
+        eachPartial(midi, (k, pitch, gain) => {
+          let phase = (phases[i].get(k) || 0) + TAU * hz(pitch) / rate;
+          if (phase >= TAU) phase -= TAU;
+          phases[i].set(k, phase);
+          mix += gain * (0.82 * Math.sin(phase) + 0.18 * Math.sin(2 * phase));
+        });
+      }
+      const fade = Math.min(1, s / (0.08 * rate), (count - 1 - s) / (0.23 * rate));
+      const sample = clamp(mix * fade * 0.20 * volume / (1.5 * n), -1, 1);
+      d.setInt16(44 + 2 * s, Math.round(32767 * sample), true);
+    }
+    return out;
+  }
+
+  function triggerDownload(name, payload, mime) {
+    const url = URL.createObjectURL(new Blob([payload], { type: mime }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 15000);
+  }
+
+  // Canvas sizes are in CSS pixels; the capped scale keeps text sharp
+  // without allocating enormous textures on high-DPI phones.
+  function canvasFrame(canvas) {
+    const width = canvas.clientWidth, height = canvas.clientHeight, scale = Math.min(devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(width * scale) || canvas.height !== Math.round(height * scale)) {
+      canvas.width = Math.round(width * scale);
+      canvas.height = Math.round(height * scale);
+    }
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    return { ctx, width, height };
+  }
+  function circle(ctx, x, y, radius) {
+    ctx.beginPath(); ctx.arc(x, y, radius, 0, TAU);
+  }
+  function line(ctx, ax, ay, bx, by) {
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+  }
+  function layoutVoices(theta, cx, cy, radius) {
+    // A radial lane is only for legibility when voices converge. Angle,
+    // never radius, represents pitch class.
+    const children = theta.map((_, i) => i);
+    const head = (i) => children[i] === i ? i : head(children[i]);
+    for (let i = 0; i < theta.length; i++) for (let j = 0; j < i; j++) {
+      if (Math.abs(signedAngle(theta[i] - theta[j])) < 0.19) children[head(i)] = head(j);
+    }
+    return theta.map((angle, i) => {
+      const group = children.map((_, j) => j).filter((j) => head(j) === head(i));
+      const lane = group.length === 1 ? 0.78 : 0.34 + 0.56 * group.indexOf(i) / (group.length - 1);
+      const phi = angle - Math.PI / 2;
+      return { x: cx + radius * lane * Math.cos(phi), y: cy + radius * lane * Math.sin(phi) };
+    });
+  }
+
+  function drawWheel(canvas, state, config, root, selected, compare) {
+    const { ctx, width, height } = canvasFrame(canvas);
+    if (!width || !height) return null;
+    const cx = width / 2, cy = height / 2 - 7, radius = Math.min(width, height) / 2 - 25;
+    const ink = compare ? "#c8a9ff" : "#a9f2ce";
+    ctx.lineWidth = 1;
+    for (const lane of [0.40, 0.62, 0.78, 1]) {
+      ctx.strokeStyle = lane === 1 ? "#59496c" : "#30283e";
+      circle(ctx, cx, cy, lane * radius); ctx.stroke();
+    }
+    for (let i = 0; i < 12; i++) {
+      const a = i * TAU / 12 - Math.PI / 2, cos = Math.cos(a), sin = Math.sin(a);
+      ctx.strokeStyle = "#30283e";
+      line(ctx, cx + 0.24 * radius * cos, cy + 0.24 * radius * sin, cx + radius * cos, cy + radius * sin);
+      ctx.strokeStyle = i === 0 ? ink : "#6f5e81";
+      ctx.lineWidth = i === 0 ? 2 : 1;
+      line(ctx, cx + radius * cos, cy + radius * sin, cx + (radius + 5) * cos, cy + (radius + 5) * sin);
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.font = (i === 0 ? "700 " : "500 ") + (width < 410 ? "10px" : "12px") + " system-ui,sans-serif";
+      ctx.fillStyle = i === 0 ? ink : "#cbbad7";
+      ctx.fillText(PITCH_NAMES[(root + i) % 12], cx + (radius + 14) * cos, cy + (radius + 14) * sin);
+    }
+
+    const dots = layoutVoices(state.theta, cx, cy, radius);
+    const maxW = Math.max(...config.edges.map((e) => e.w), 1);
+    const selectedEdges = config.edges.filter((e) => e.w > 0 && (e.i === selected || e.j === selected))
+      .slice().sort((a, b) => b.w - a.w).slice(0, width < 420 ? 1 : 2);
+    for (const edge of config.edges) {
+      if (edge.w <= 0) continue;
+      const a = dots[edge.i], b = dots[edge.j], highlight = selectedEdges.includes(edge);
+      ctx.strokeStyle = highlight ? ink : "#8b70ac";
+      ctx.globalAlpha = (highlight ? 0.72 : 0.30) * (0.42 + 0.58 * (edge.w / maxW));
+      ctx.lineWidth = (highlight ? 1.4 : 0.9) + 2.5 * edge.w / maxW;
+      line(ctx, a.x, a.y, b.x, b.y);
+    }
+    ctx.globalAlpha = 1;
+    for (const edge of selectedEdges) {
+      const a = dots[edge.i], b = dots[edge.j];
+      if (Math.hypot(a.x - b.x, a.y - b.y) < 50) continue;
+      const t = edge.i === selected ? 0.53 : 0.47, x = a.x + (b.x - a.x) * t, y = a.y + (b.y - a.y) * t;
+      const semitones = Math.abs(signedAngle(state.theta[edge.i] - state.theta[edge.j])) * 12 / TAU;
+      const label = semitones.toFixed(1) + " st";
+      ctx.font = "600 10px ui-monospace,monospace";
+      ctx.textBaseline = "middle"; ctx.textAlign = "center";
+      const w = ctx.measureText(label).width + 9;
+      ctx.fillStyle = "#151023"; ctx.fillRect(x - w / 2, y - 8, w, 16);
+      ctx.fillStyle = ink; ctx.fillText(label, x, y);
+    }
+    for (let i = 0; i < dots.length; i++) {
+      const { x, y } = dots[i], color = PHASE_COLORS[i];
+      if (i === selected) {
+        ctx.lineWidth = 1.3; ctx.strokeStyle = color;
+        circle(ctx, x, y, 14); ctx.stroke();
+      }
+      ctx.fillStyle = color;
+      circle(ctx, x, y, 10); ctx.fill();
+      ctx.textBaseline = "middle"; ctx.textAlign = "center";
+      ctx.font = "750 11px ui-monospace,monospace"; ctx.fillStyle = "#160e20";
+      ctx.fillText(voiceName(i), x, y + 0.2);
+    }
+    return { dots, cx, cy };
+  }
+
+  function drawTrace(canvas, history, current) {
+    const { ctx, width, height } = canvasFrame(canvas);
+    if (!width || !height) return;
+    const top = 8, bottom = height - 9, left = 27, right = width - 5;
+    const horizon = 12, x0 = Math.max(0, current - horizon), x1 = Math.max(horizon, current);
+    const projectX = (s) => left + (right - left) * clamp((s - x0) / (x1 - x0), 0, 1);
+    const projectY = (v) => bottom - (bottom - top) * clamp(v, 0, 1);
+    ctx.lineWidth = 1; ctx.strokeStyle = "#3a2f4e"; ctx.fillStyle = "#aa9abf";
+    ctx.font = "10px ui-monospace,monospace"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    for (const mark of [0, 0.5, 1]) {
+      const y = projectY(mark);
+      line(ctx, left, y, right, y);
+      ctx.fillText(mark.toFixed(1), 1, y);
+    }
+    for (const [key, color] of [["a", "#a9f2ce"], ["b", "#c8a9ff"]]) {
+      let started = false;
+      ctx.beginPath(); ctx.lineWidth = 1.8; ctx.strokeStyle = color;
+      if (key === "b") ctx.setLineDash([4, 3]);
+      for (const point of history) {
+        if (point.t < x0) continue;
+        const x = projectX(point.t), y = projectY(point[key]);
+        if (started) ctx.lineTo(x, y);
+        else { ctx.moveTo(x, y); started = true; }
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+      const last = history[history.length - 1];
+      if (last) {
+        ctx.fillStyle = color;
+        circle(ctx, projectX(last.t), projectY(last[key]), 2.6); ctx.fill();
+      }
+    }
+  }
+
+  function init() {
+    const engine = window.ChordEngine;
+    if (!engine) {
+      byId("notice").textContent = "The dynamics engine could not load. Open the self-contained build, or keep all source files in the same folder.";
+      for (const id of ["play", "listen", "reset", "save", "wav", "nudge"]) byId(id).disabled = true;
+      return;
+    }
+
+    const el = Object.fromEntries([
+      "wheel", "trace", "clock", "networkLabel", "monitorA", "monitorB", "voices", "voice",
+      "nudge", "play", "listen", "reset", "seedForm", "seed", "tonic", "coupling", "couplingVal",
+      "harmonic", "harmonicVal", "pace", "paceVal", "volume", "volumeVal", "presetDescription",
+      "readNetwork", "order", "spread", "energy", "save", "load", "wav", "notice"
+    ].map((id) => [id, byId(id)]));
+    const presetButtons = Array.from(document.querySelectorAll("[data-preset]"));
+    const audio = createAudio();
+    let championship = null;
+    const extensions = window.ChampionshipEngine;
+    const selectionSeed = () => (seed ^ 0x9e3779b9) >>> 0;
+
+    let preset = "frustrated", seed = DEFAULT_SEED, tonic = 48, pace = 1, volume = 0.35, monitor = "A";
+    let aConfig, bConfig, aState, bState, history, voiceFields, selected = 0, lastSample = 0;
+    let running = false, listening = false, busyAudio = false, dirty = true, soundDirty = true, lastPaint = 0;
+    let lastTick = null, accumulator = 0, hit = null, drag = null;
+    const notice = (value) => { el.notice.textContent = value; };
+    const current = () => monitor === "A" ? [aConfig, aState] : [bConfig, bState];
+
+    function controls() {
+      el.play.innerText = running ? "Pause motion" : "Start motion";
+      el.play.setAttribute("aria-pressed", String(running));
+      el.listen.innerText = listening ? "Mute sound" : "Enable sound";
+      el.listen.setAttribute("aria-pressed", String(listening));
+      el.monitorA.setAttribute("aria-pressed", String(monitor === "A"));
+      el.monitorB.setAttribute("aria-pressed", String(monitor === "B"));
+      el.networkLabel.textContent = monitor === "A" ? "A / ORIGINAL" : "B / SCRAMBLED";
+      el.readNetwork.textContent = monitor;
+      const sameWiring = aConfig.edges.every((edge, i) => edge.w === bConfig.edges[i]?.w && edge.lag === bConfig.edges[i]?.lag);
+      el.presetDescription.textContent = PRESETS[preset] + (sameWiring ? " A and B have the same links here." : "");
+      for (const button of presetButtons) button.setAttribute("aria-pressed", String(button.dataset.preset === preset));
+      el.seed.value = String(seed);
+      el.tonic.value = String(tonic);
+      el.coupling.value = String(aConfig.coupling);
+      el.harmonic.value = String(aConfig.harmonic);
+      el.pace.value = String(pace);
+      el.volume.value = String(Math.round(volume * 100));
+      updateSliderValues();
+      championship?.transport(running, listening);
+    }
+    function updateSliderValues() {
+      el.couplingVal.value = aConfig.coupling.toFixed(2);
+      el.harmonicVal.value = aConfig.harmonic.toFixed(2);
+      el.paceVal.value = pace.toFixed(2) + "×";
+      el.volumeVal.value = Math.round(volume * 100) + "%";
+    }
+    function makeVoiceFields(n) {
+      el.voice.replaceChildren();
+      el.voices.replaceChildren();
+      el.voices.style.setProperty("--voice-count", n);
+      voiceFields = [];
+      selected = clamp(selected, 0, n - 1);
+      for (let i = 0; i < n; i++) {
+        const option = document.createElement("option");
+        option.value = String(i); option.textContent = "Voice " + voiceName(i);
+        el.voice.append(option);
+        const card = document.createElement("div");
+        card.className = "voice-card"; card.style.setProperty("--voice-color", PHASE_COLORS[i]);
+        const badge = document.createElement("span"), note = document.createElement("strong"), cents = document.createElement("span");
+        badge.textContent = voiceName(i);
+        card.append(badge, note, cents); el.voices.append(card);
+        voiceFields.push({ note, cents });
+      }
+      el.voice.value = String(selected);
+    }
+    function sample() {
+      const entry = { t: aState.t, a: engine.metrics(aState, aConfig).order, b: engine.metrics(bState, bConfig).order };
+      if (history.length && Math.abs(history.at(-1).t - entry.t) < 1e-8) history[history.length - 1] = entry;
+      else history.push(entry);
+      if (history.length > 300) history.shift();
+      lastSample = aState.t;
+    }
+    function resetHistory() { history = []; sample(); }
+    function install(nextPreset, nextSeed) {
+      const primary = engine.makeConfig(nextPreset, nextSeed);
+      const control = engine.shuffleConfig(primary, (nextSeed ^ 0x9e3779b9) >>> 0);
+      preset = nextPreset; seed = nextSeed;
+      aConfig = primary; bConfig = control;
+      resetBoth();
+    }
+    function installConfig(primary, label) {
+      engine.validateConfig(primary);
+      aConfig = primary; seed = primary.seed; preset = "custom";
+      bConfig = engine.shuffleConfig(primary, selectionSeed());
+      monitor = "A";
+      resetBoth();
+      notice(label + " loaded. Both networks start from the same pitches.");
+    }
+    function editLink(i, j, patch) {
+      if (!extensions) throw new Error("The link editor module is unavailable.");
+      const changed = extensions.editEdge(aConfig, i, j, patch);
+      aConfig = changed;
+      bConfig = engine.shuffleConfig(changed, selectionSeed());
+      resetBoth();
+      notice("Link " + (patch ? "updated" : "removed") + ". Matched A and B restarted.");
+    }
+    function snapshot() {
+      return { aConfig, bConfig, aState, bState, monitor, tonic, volume };
+    }
+    async function stageTransport() {
+      if (busyAudio) return;
+      busyAudio = true;
+      try {
+        if (running || listening) {
+          running = false; listening = false; lastTick = null; audio.stop(); sample();
+        } else {
+          await audio.start();
+          running = true; listening = true; lastTick = null; soundDirty = true;
+        }
+      } catch (error) { audio.stop(); listening = false; notice(error.message); }
+      finally { busyAudio = false; controls(); dirty = true; }
+    }
+    function resetBoth() {
+      aState = engine.createState(aConfig); bState = engine.createState(bConfig);
+      // A meaningful wiring control shares exactly the same initial phases.
+      bState = { ...bState, theta: aState.theta.slice(), t: aState.t };
+      running = false; lastTick = null; accumulator = 0;
+      if (championship && listening) { audio.stop(); listening = false; }
+      audio.clear(); makeVoiceFields(aConfig.n); resetHistory(); controls();
+      championship?.reset(aConfig);
+      dirty = true;
+    }
+    function refresh(now) {
+      const [cfg, st] = current();
+      hit = drawWheel(el.wheel, st, cfg, tonic, selected, monitor === "B");
+      drawTrace(el.trace, history, st.t);
+      if (now - lastPaint > 66 || !running) {
+        const value = engine.metrics(st, cfg);
+        el.clock.textContent = st.t.toFixed(2);
+        el.order.textContent = value.order.toFixed(2);
+        el.spread.textContent = value.spread.toFixed(2);
+        el.energy.textContent = value.energy.toFixed(2);
+        st.theta.forEach((theta, i) => {
+          const p = pitchText(engine.note(theta, tonic));
+          voiceFields[i].note.textContent = p.note;
+          voiceFields[i].cents.textContent = p.cents;
+        });
+        lastPaint = now;
+      }
+      championship?.paint(cfg, st, monitor);
+      dirty = false;
+    }
+    function frame(now) {
+      if (lastTick !== null && running) {
+        accumulator += Math.min(0.10, (now - lastTick) / 1000) * pace;
+        while (accumulator >= DT) {
+          const previous = monitor === "A" ? aState : bState;
+          aState = engine.step(aState, aConfig, DT); bState = engine.step(bState, bConfig, DT);
+          if (championship) championship.step(previous, ...current());
+          accumulator -= DT;
+          if (aState.t - lastSample >= 0.066) sample();
+        }
+        dirty = true;
+      }
+      const changed = dirty;
+      if (changed) refresh(now);
+      if (listening && (changed || soundDirty)) audio.update(current()[1].theta, tonic, volume);
+      soundDirty = false;
+      lastTick = now;
+      requestAnimationFrame(frame);
+    }
+    function selectNetwork(next) {
+      if (monitor === next) return;
+      monitor = next;
+      // Keep the oscillator banks when A/B changes. They ramp to the
+      // new pitches without an abrupt stop or reload of the simulation.
+      championship?.clearTrails();
+      controls(); dirty = true;
+    }
+    function changeVoice(i, delta) {
+      championship?.clearTrails();
+      for (const st of [aState, bState]) st.theta[i] = engine.wrap(st.theta[i] + delta);
+      sample();
+      dirty = true;
+    }
+    function pointerPosition(event) {
+      const rect = el.wheel.getBoundingClientRect();
+      return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    }
+    function setSelected(i) {
+      selected = i; el.voice.value = String(i); dirty = true;
+    }
+    function validState(raw, n) {
+      if (!raw || !bounded(raw.t, 0, 1e8) || !Array.isArray(raw.theta) || raw.theta.length !== n ||
+          !raw.theta.every((phase) => bounded(phase, -1e6, 1e6))) throw new Error("Invalid phase state.");
+      return { t: raw.t, theta: raw.theta.map(engine.wrap) };
+    }
+    function cleanConfig(raw) {
+      if (!raw || typeof raw !== "object") throw new Error("Missing network.");
+      const { n, theta, omega, edges, coupling, harmonic, seed: cfgSeed } = raw;
+      const config = { n, theta, omega, edges, coupling, harmonic, seed: cfgSeed };
+      engine.validateConfig(config);
+      return { ...config, edges: edges.map(({ i, j, w, lag }) => ({ i, j, w, lag })) };
+    }
+    function isMatched(primary, control, seed) {
+      if (primary.n !== control.n || primary.seed !== seed || control.seed !== seed ||
+          primary.coupling !== control.coupling || primary.harmonic !== control.harmonic ||
+          !primary.theta.every((phase, i) => Math.abs(signedAngle(phase - control.theta[i])) < 1e-9) ||
+          !primary.omega.every((rate, i) => rate === control.omega[i])) return false;
+      // Graph topology stays fixed. The control only reassigns whole
+      // (strength, offset) pairs to the same oriented slots.
+      const topology = ({ edges }) => JSON.stringify(edges.map(({ i, j }) => i + ":" + j).sort());
+      const parameters = ({ edges }) => JSON.stringify(edges.map(({ w, lag }) => JSON.stringify([w, lag])).sort());
+      return topology(primary) === topology(control) && parameters(primary) === parameters(control);
+    }
+
+    el.play.addEventListener("click", () => {
+      running = !running; lastTick = null; controls(); dirty = true;
+      if (!running) sample();
+    });
+    el.listen.addEventListener("click", async () => {
+      if (busyAudio) return;
+      busyAudio = true;
+      el.listen.disabled = true;
+      try {
+        if (listening) { audio.stop(); listening = false; }
+        else { await audio.start(); listening = true; soundDirty = true; }
+      } catch (error) { audio.stop(); listening = false; notice(error.message); }
+      finally { busyAudio = false; el.listen.disabled = false; controls(); }
+    });
+    el.reset.addEventListener("click", () => { notice(""); resetBoth(); });
+    el.monitorA.addEventListener("click", () => selectNetwork("A"));
+    el.monitorB.addEventListener("click", () => selectNetwork("B"));
+    for (const button of presetButtons) button.addEventListener("click", () => { notice(""); install(button.dataset.preset, seed); });
+    el.seedForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const next = el.seed.valueAsNumber;
+      if (!Number.isInteger(next) || !bounded(next, 0, 0xffffffff)) { notice("Use a whole-number seed between 0 and 4,294,967,295."); return; }
+      if (preset === "custom") installConfig({ ...aConfig, seed: next }, "Current recipe");
+      else install(preset, next);
+      notice("Both networks reset to seed " + next + ".");
+    });
+    for (const parameter of ["coupling", "harmonic"]) {
+      el[parameter].addEventListener("input", () => {
+        const value = el[parameter].valueAsNumber;
+        aConfig = { ...aConfig, [parameter]: value }; bConfig = { ...bConfig, [parameter]: value };
+        championship?.clearTrails();
+        updateSliderValues(); sample(); dirty = true;
+      });
+    }
+    for (let i = 0; i < 12; i++) {
+      const option = document.createElement("option");
+      option.value = String(48 + i); option.textContent = PITCH_NAMES[i];
+      el.tonic.append(option);
+    }
+    el.tonic.addEventListener("change", () => { tonic = Number(el.tonic.value); dirty = true; });
+    el.pace.addEventListener("input", () => { pace = el.pace.valueAsNumber; updateSliderValues(); });
+    el.volume.addEventListener("input", () => { volume = el.volume.valueAsNumber / 100; updateSliderValues(); soundDirty = true; });
+    el.voice.addEventListener("change", () => setSelected(Number(el.voice.value)));
+    el.nudge.addEventListener("click", () => changeVoice(selected, TAU / 12));
+    el.wheel.addEventListener("pointerdown", (event) => {
+      if (!hit || event.button !== 0) return;
+      const point = pointerPosition(event);
+      let i = -1, best = 23;
+      hit.dots.forEach((dot, j) => {
+        const d = Math.hypot(point.x - dot.x, point.y - dot.y);
+        if (d < best) { i = j; best = d; }
+      });
+      if (i < 0) return;
+      const angle = Math.atan2(point.y - hit.cy, point.x - hit.cx);
+      drag = { i, pointer: event.pointerId, angle };
+      setSelected(i);
+      el.wheel.setPointerCapture(event.pointerId);
+    });
+    el.wheel.addEventListener("pointermove", (event) => {
+      if (!drag || drag.pointer !== event.pointerId || !hit) return;
+      const point = pointerPosition(event), dx = point.x - hit.cx, dy = point.y - hit.cy;
+      if (Math.hypot(dx, dy) < 13) return;
+      const next = Math.atan2(dy, dx);
+      changeVoice(drag.i, signedAngle(next - drag.angle));
+      drag.angle = next;
+    });
+    for (const event of ["pointerup", "pointercancel", "lostpointercapture"]) el.wheel.addEventListener(event, () => { drag = null; });
+    window.addEventListener("resize", () => { dirty = true; });
+    document.addEventListener("visibilitychange", () => {
+      lastTick = null;
+      if (document.hidden && listening) {
+        audio.stop(); listening = false; controls();
+      }
+    });
+    if ("ResizeObserver" in window) new ResizeObserver(() => { dirty = true; }).observe(el.wheel);
+
+    el.save.addEventListener("click", () => {
+      const data = {
+        format: FORMAT, preset, seed, tonic, pace, volume, monitor,
+        baseline: { config: aConfig, state: aState }, control: { config: bConfig, state: bState }
+      };
+      triggerDownload("chord-ecology-" + seed + ".json", JSON.stringify(data, null, 2) + "\n", "application/json");
+      notice("Session saved. Load it later to continue from this exact state.");
+    });
+    el.load.addEventListener("change", async () => {
+      const file = el.load.files?.[0];
+      if (!file) return;
+      try {
+        if (file.size > 65536) throw new Error("Session files must be under 64 KB.");
+        const raw = JSON.parse(await file.text());
+        if (!raw || raw.format !== FORMAT || !Object.hasOwn(PRESETS, raw.preset) || !Number.isInteger(raw.seed) ||
+            !bounded(raw.seed, 0, 0xffffffff) || !Number.isInteger(raw.tonic) || !bounded(raw.tonic, 48, 59) ||
+            !bounded(raw.pace, 0.25, 2) || !bounded(raw.volume, 0, 1) || !["A", "B"].includes(raw.monitor)) {
+          throw new Error("This is not a supported session file.");
+        }
+        const primary = cleanConfig(raw.baseline?.config), control = cleanConfig(raw.control?.config);
+        const first = validState(raw.baseline.state, primary.n), second = validState(raw.control.state, control.n);
+        if (Math.abs(first.t - second.t) > 1e-7 || !isMatched(primary, control, raw.seed)) {
+          throw new Error("The saved control must match the original except for link assignment and current phases.");
+        }
+        aConfig = primary; bConfig = control; aState = first; bState = second;
+        ({ preset, seed, tonic, pace, volume, monitor } = raw);
+        running = false; lastTick = null; accumulator = 0;
+        if (championship && listening) { audio.stop(); listening = false; }
+        audio.clear(); makeVoiceFields(aConfig.n); resetHistory(); controls(); dirty = true;
+        championship?.reset(aConfig);
+        notice("Session loaded. Start motion to continue.");
+      } catch (error) { notice("Could not load session. " + (error.message || "The file is invalid.")); }
+      finally { el.load.value = ""; }
+    });
+    el.wav.addEventListener("click", () => {
+      const [cfg, state] = current();
+      const snapshot = { theta: state.theta.slice(), t: state.t };
+      const capture = { name: "chord-ecology-" + monitor.toLowerCase() + "-" + seed + ".wav", tonic, pace, volume };
+      el.wav.disabled = true; notice("Rendering eight seconds from the selected network…");
+      setTimeout(() => {
+        try {
+          const wav = renderWav(engine, cfg, snapshot, capture.tonic, capture.pace, capture.volume);
+          triggerDownload(capture.name, wav, "audio/wav");
+          notice(capture.volume === 0 ? "WAV saved at zero volume." : "WAV saved from the selected state.");
+        } catch (error) { notice("Could not render the WAV. " + (error.message || "")); }
+        finally { el.wav.disabled = false; }
+      }, 15);
+    });
+
+    if (window.ChampionshipUI) {
+      championship = window.ChampionshipUI.mount({
+        snapshot, installConfig, editLink, stageTransport, notice,
+        stopStage() {
+          running = false; listening = false; lastTick = null;
+          audio.stop(); controls(); dirty = true;
+        },
+        redraw() { dirty = true; }
+      });
+    }
+    install(preset, seed);
+    requestAnimationFrame(frame);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+})();
+
+</script>
+</body>
+</html>

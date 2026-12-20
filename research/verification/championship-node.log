@@ -1,0 +1,47 @@
+✔ build is deterministic, inlines styles and executes classics after body markup in source order (149.551229ms)
+✔ missing listed file refuses build and leaves no output (90.04959ms)
+✔ refuses undeclared external, path traversal, data CSS fetches and nondeterministic script attributes (309.063701ms)
+✔ edit preserves requested orientation, slots, values and original identity isolation (1.985828ms)
+✔ reject edits outside bounds and unsupported keys (0.557572ms)
+✔ signals match equal-opposite torque and finite-difference trajectory derivative (0.537872ms)
+✔ empty graph and zero edge have no torque, phase shift does not change relative readings (0.237489ms)
+✔ crossing follows wrapped relative phase, computed time and direction (0.310989ms)
+✔ underresolved samples conservatively throw; exact start/end counted once (0.194274ms)
+✔ repeat deterministically under hostile yet valid graph parameters (0.344841ms)
+✔ same scripts and smoke experiment run as browser globals (12.798436ms)
+✔ reversing edge orientation flips signed torque but leaves all physical rates unchanged (0.346112ms)
+✔ public API exposes the agreed executable engine contract (1.591393ms)
+✔ the same script works as a browser global and as CommonJS (3.66262ms)
+✔ each preset replays deterministically; different seeds vary the initial state (9.35696ms)
+✔ pitch mapping preserves phase difference modulo an octave (0.274124ms)
+✔ uniform phase rotation commutes with evolution and leaves relational metrics unchanged (4.48332ms)
+✔ rewriting an edge in reverse with negated lag leaves its effect unchanged (2.889173ms)
+✔ reciprocal coupling does not change the aggregate phase velocity (2.153071ms)
+✔ without coupling each voice follows its own exact uniform drift (1.673297ms)
+✔ equal-frequency motion is a descent of the advertised relational potential (3.482559ms)
+✔ locked and splayed presets have distinguishable phase organization (3.17224ms)
+✔ RK4 tracks the exact isolated two-voice attraction solution and refines (1.160222ms)
+✔ shuffle preserves graph and edge statistics but disrupts the original relations (1.921341ms)
+✔ step neither mutates nor aliases its inputs (0.333253ms)
+✔ invalid preset, seed, dimensions, graph and nonfinite values are rejected (0.531813ms)
+✔ bad state and step sizes fail without looping or silently evolving (0.497371ms)
+✔ legal extreme gains, disconnected networks and wrap boundaries stay finite (2.970786ms)
+✔ crossing interpolation covers wrap and obeys half-open convention (1.214464ms)
+✔ relative movement is heard as a tick without an absolute clock hit (0.19903ms)
+✔ malformed, oversized and under-sampled clips fail (0.739928ms)
+✔ matched drift changes audio; matched Splay negative is bit-identical (240.432304ms)
+✔ output bytes repeat exactly and input is unchanged (103.793914ms)
+✔ one second renders as non-silent, faded stereo PCM without hard clipping (63.535111ms)
+✔ seeded synth is reproducible and changing regime or seed changes the sound (68.014781ms)
+✔ an octave rotation preserves the actual weighted Shepard pitch set (0.256277ms)
+✔ demo renders three eight-second passages separated by actual silence (375.968348ms)
+✔ CLI rejects malformed or unbounded numeric inputs (1.207353ms)
+✔ CLI produces a WAV through the entry point and refuses to overwrite it (130.299679ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 771.677462
